@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/vpn-is-the-door-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/vpn-is-the-door-light.png" width="96"></picture>
+
 # The door was the VPN
 
 **English** | [日本語](README.ja.md)
