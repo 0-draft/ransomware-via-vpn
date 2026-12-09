@@ -208,8 +208,8 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
-          path: .lychee-site/vpn-is-the-door
-      # Pages serves the site under /vpn-is-the-door/, so mount dist there for root-relative links.
+          path: .lychee-site/ransomware-via-vpn
+      # Pages serves the site under /ransomware-via-vpn/, so mount dist there for root-relative links.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --offline --include-fragments --index-files index.html --no-progress --root-dir "${{ github.workspace }}/.lychee-site" '.lychee-site/**/*.html'

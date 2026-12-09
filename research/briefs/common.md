@@ -1,6 +1,6 @@
-# Brief: writing a part of vpn-is-the-door
+# Brief: writing a part of ransomware-via-vpn
 
-Repo: `~/vpn-is-the-door` (Astro 7 static site, GitHub Pages under `/vpn-is-the-door/`, English at `/`, Japanese at `/ja/`). The owner demands two things above all: it must be visually obvious ("視覚的にわかりやすく"), and it must not look or read as AI-generated or templated.
+Repo: `~/vpn-is-the-door` (Astro 7 static site, GitHub Pages under `/ransomware-via-vpn/`, English at `/`, Japanese at `/ja/`). The owner demands two things above all: it must be visually obvious ("視覚的にわかりやすく"), and it must not look or read as AI-generated or templated.
 
 ## Read first
 
@@ -50,7 +50,7 @@ pnpm exec vitest run tests/unit/<your tests>
 node scripts/validate-data.ts
 ```
 
-Screenshots: `SEL=<css selector> node scripts/shot.ts <scratch dir> http://127.0.0.1:<YOUR_PORT>/vpn-is-the-door/ <path> ja/<path>` writes desktop (1280) and phone (390) PNGs, plus one PNG per matching element. Look at every figure at both widths in both languages and fix overlaps, clipped labels, text under 14px, and anything that does not match the text. Commands that write inside the repo need the sandbox disabled.
+Screenshots: `SEL=<css selector> node scripts/shot.ts <scratch dir> http://127.0.0.1:<YOUR_PORT>/ransomware-via-vpn/ <path> ja/<path>` writes desktop (1280) and phone (390) PNGs, plus one PNG per matching element. Look at every figure at both widths in both languages and fix overlaps, clipped labels, text under 14px, and anything that does not match the text. Commands that write inside the repo need the sandbox disabled.
 
 Do not edit files you do not own (listed in your task). If a shared component blocks you, describe the change you need in your final reply instead of editing it. Do not commit or push; the owner of the session does that.
 

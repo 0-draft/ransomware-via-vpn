@@ -50,8 +50,8 @@ test("404 links to both home pages", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
   const en = page.getByRole("link", { name: "Go to the English summary" });
   const ja = page.getByRole("link", { name: "日本語の要旨へ" });
-  await expect(en).toHaveAttribute("href", /\/vpn-is-the-door\/$/);
-  await expect(ja).toHaveAttribute("href", /\/vpn-is-the-door\/ja\/$/);
+  await expect(en).toHaveAttribute("href", /\/ransomware-via-vpn\/$/);
+  await expect(ja).toHaveAttribute("href", /\/ransomware-via-vpn\/ja\/$/);
   await ja.click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
 });

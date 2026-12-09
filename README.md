@@ -6,7 +6,7 @@
 
 In 2025, 61 of the 92 Japanese ransomware victims that could say how the attacker got in named their VPN appliance. Email accounted for two. This site shows why, using the floor plan of one fictional company, from the summary for executives down to the logs engineers need.
 
-**Read it:** <https://0-draft.github.io/vpn-is-the-door/> (日本語: <https://0-draft.github.io/vpn-is-the-door/ja/>)
+**Read it:** <https://0-draft.github.io/ransomware-via-vpn/> (日本語: <https://0-draft.github.io/ransomware-via-vpn/ja/>)
 
 ## How it is put together
 
@@ -40,9 +40,9 @@ Requires Node.js 24+ and pnpm 12.
 
 ```bash
 pnpm install
-pnpm dev                 # http://localhost:4321/vpn-is-the-door/
+pnpm dev                 # http://localhost:4321/ransomware-via-vpn/
 pnpm build               # static site in dist/, OG images in dist/og/, then the Pagefind index in dist/pagefind/
-pnpm preview             # serves dist/ under /vpn-is-the-door/ like GitHub Pages
+pnpm preview             # serves dist/ under /ransomware-via-vpn/ like GitHub Pages
 pnpm lint                # Biome
 pnpm check               # astro check
 pnpm test                # Vitest (data, geometry, interaction logic)
@@ -67,7 +67,7 @@ A push to `main` deploys to GitHub Pages only after every check passes.
 
 ## Corrections
 
-If a number, date or attribution is wrong, open an issue with the source that shows it. Corrections are recorded in the revision history on the [Sources and method](https://0-draft.github.io/vpn-is-the-door/sources/) page.
+If a number, date or attribution is wrong, open an issue with the source that shows it. Corrections are recorded in the revision history on the [Sources and method](https://0-draft.github.io/ransomware-via-vpn/sources/) page.
 
 ## License
 

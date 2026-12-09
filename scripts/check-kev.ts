@@ -41,7 +41,7 @@ const file = process.argv[2];
 async function load(): Promise<Kev> {
   try {
     if (file) return JSON.parse(readFileSync(file, "utf8"));
-    const res = await fetch(KEV_URL, { headers: { "user-agent": "vpn-is-the-door kev check" } });
+    const res = await fetch(KEV_URL, { headers: { "user-agent": "ransomware-via-vpn kev check" } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const body = (await res.json()) as Kev;
     if (!Array.isArray(body.vulnerabilities)) throw new Error("no vulnerabilities array");

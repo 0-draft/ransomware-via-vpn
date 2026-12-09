@@ -1,6 +1,6 @@
 // Performance gate: Lighthouse (mobile emulation, simulated throttling, the
 // default config) against the built site, served by scripts/serve.ts under
-// /vpn-is-the-door/. Each page runs RUNS times; every assertion uses the median.
+// /ransomware-via-vpn/. Each page runs RUNS times; every assertion uses the median.
 // Usage: pnpm build && node scripts/lighthouse.ts [path ...]   (CI: the `lighthouse` job)
 // Chrome comes from CHROME_PATH (CI pins Chrome for Testing in ci.yml) or chrome-launcher's lookup.
 import { spawn } from "node:child_process";
@@ -10,7 +10,7 @@ import { launch } from "chrome-launcher";
 import lighthouse from "lighthouse";
 
 const PORT = Number(process.env.LH_PORT ?? 4323);
-const ORIGIN = `http://127.0.0.1:${PORT}/vpn-is-the-door`;
+const ORIGIN = `http://127.0.0.1:${PORT}/ransomware-via-vpn`;
 const RUNS = 3;
 const OUT = join(import.meta.dirname, "..", "lighthouse-report");
 

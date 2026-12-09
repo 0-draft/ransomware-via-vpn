@@ -270,11 +270,11 @@ Do not add `FAQPage` or `HowTo`; the site has neither kind of content.
 ### 4.3 hreflang, canonical, robots
 
 - hreflang en/ja/x-default and self-canonical are already emitted in `Base.astro`; the 404 page is `noindex` with no alternates. Nothing to change.
-- `https://0-draft.github.io/robots.txt` returns 404 (2026-10-27), which crawlers treat as no restrictions. A project site under `/vpn-is-the-door/` cannot serve robots.txt for the host; only a `0-draft/0-draft.github.io` repository could. If the owner wants a `Sitemap:` line there, that is the place; otherwise submitting the sitemap in Search Console is enough.
+- `https://0-draft.github.io/robots.txt` returns 404 (2026-10-27), which crawlers treat as no restrictions. A project site under `/ransomware-via-vpn/` cannot serve robots.txt for the host; only a `0-draft/0-draft.github.io` repository could. If the owner wants a `Sitemap:` line there, that is the place; otherwise submitting the sitemap in Search Console is enough.
 
 ### 4.4 Search Console (needs the owner)
 
-- Add a URL-prefix property for `https://0-draft.github.io/vpn-is-the-door/`. A Domain property needs DNS control of `github.io`, which the owner does not have.
+- Add a URL-prefix property for `https://0-draft.github.io/ransomware-via-vpn/`. A Domain property needs DNS control of `github.io`, which the owner does not have.
 - Verify with the HTML-tag method (a `google-site-verification` meta in `Base.astro`) or an HTML file in `public/`. Both need the token from the owner's Google account.
 - Submit `sitemap-index.xml`. Request indexing for `/ja/`, `/ja/where-they-came-in/`, `/ja/cases/asahi/`, `/ja/cases/askul/` first, since those match the most-completed queries.
 - Bing Webmaster Tools can import the Search Console property.
@@ -339,4 +339,4 @@ English:
 - [Google: Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
 - [Astro: @astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
 - [警察庁: 利用規約](https://www.npa.go.jp/rules/index.html)
-- [Live sitemap](https://0-draft.github.io/vpn-is-the-door/sitemap-0.xml) and [host robots.txt](https://0-draft.github.io/robots.txt) (read 2026-10-27)
+- [Live sitemap](https://0-draft.github.io/ransomware-via-vpn/sitemap-0.xml) and [host robots.txt](https://0-draft.github.io/robots.txt) (read 2026-10-27)

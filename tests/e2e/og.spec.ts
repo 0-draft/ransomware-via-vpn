@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 import { expect, test } from "@playwright/test";
 
 const DIST = process.env.DIST_DIR ?? join(import.meta.dirname, "..", "..", "dist");
-const BASE = "/vpn-is-the-door/";
+const BASE = "/ransomware-via-vpn/";
 
 const htmlFiles = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

@@ -3,7 +3,7 @@ export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = "en";
 
 // English lives at the site root, Japanese under /ja/. Every path is prefixed
-// with the deploy base (GitHub Pages serves this repo under /vpn-is-the-door/).
+// with the deploy base (GitHub Pages serves this repo under /ransomware-via-vpn/).
 export function joinBase(base: string, path: string): string {
   const b = base.endsWith("/") ? base.slice(0, -1) : base;
   const p = path.startsWith("/") ? path : `/${path}`;

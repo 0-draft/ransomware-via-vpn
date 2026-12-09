@@ -10,7 +10,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   // trailing slash matters: relative goto("ja/") must resolve under the base path
-  use: { baseURL: `${origin}/vpn-is-the-door/`, trace: "retain-on-failure" },
+  use: { baseURL: `${origin}/ransomware-via-vpn/`, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
@@ -18,7 +18,7 @@ export default defineConfig({
   webServer: {
     command: `node scripts/serve.ts`,
     env: { PORT: String(port) },
-    url: `${origin}/vpn-is-the-door/`,
+    url: `${origin}/ransomware-via-vpn/`,
     reuseExistingServer: !process.env.CI,
   },
 });

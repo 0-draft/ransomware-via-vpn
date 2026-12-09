@@ -4,7 +4,7 @@ import type { Lang } from "../lib/paths";
 export const SITE = {
   revision: LATEST.rev,
   updated: LATEST.date,
-  repo: "https://github.com/0-draft/vpn-is-the-door",
+  repo: "https://github.com/0-draft/ransomware-via-vpn",
 } as const;
 
 export const dict = {

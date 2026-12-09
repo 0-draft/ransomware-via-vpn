@@ -5,14 +5,14 @@ import { chapterMeta, ogImagePath, ogSlug } from "../../src/components/og/pages"
 
 describe("ogSlug", () => {
   it("maps page paths under the base to one file name each", () => {
-    const b = "/vpn-is-the-door/";
-    expect(ogSlug("/vpn-is-the-door/", b)).toBe("index");
-    expect(ogSlug("/vpn-is-the-door/ja/", b)).toBe("ja/index");
-    expect(ogSlug("/vpn-is-the-door/the-doors/", b)).toBe("the-doors");
-    expect(ogSlug("/vpn-is-the-door/ja/cases/nagoya-port/", b)).toBe("ja/cases/nagoya-port");
-    expect(ogSlug("/vpn-is-the-door/404.html", b)).toBe("404");
-    expect(ogSlug("/vpn-is-the-door/404/", b)).toBe("404");
-    expect(ogImagePath("/vpn-is-the-door/ja/", b)).toBe("/vpn-is-the-door/og/ja/index.png");
+    const b = "/ransomware-via-vpn/";
+    expect(ogSlug("/ransomware-via-vpn/", b)).toBe("index");
+    expect(ogSlug("/ransomware-via-vpn/ja/", b)).toBe("ja/index");
+    expect(ogSlug("/ransomware-via-vpn/the-doors/", b)).toBe("the-doors");
+    expect(ogSlug("/ransomware-via-vpn/ja/cases/nagoya-port/", b)).toBe("ja/cases/nagoya-port");
+    expect(ogSlug("/ransomware-via-vpn/404.html", b)).toBe("404");
+    expect(ogSlug("/ransomware-via-vpn/404/", b)).toBe("404");
+    expect(ogImagePath("/ransomware-via-vpn/ja/", b)).toBe("/ransomware-via-vpn/og/ja/index.png");
     expect(ogImagePath("/where-they-came-in/", "/")).toBe("/og/where-they-came-in.png");
   });
 });

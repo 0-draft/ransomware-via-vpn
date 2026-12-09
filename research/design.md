@@ -1,4 +1,4 @@
-# vpn-is-the-door: design decision
+# ransomware-via-vpn: design decision
 
 Status: decided (research pass, 2026-10-25). One concept, no menu. Everything below is meant to be implementable without follow-up questions; items that still need a fact check are collected in the last section.
 

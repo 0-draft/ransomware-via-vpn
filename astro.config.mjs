@@ -6,9 +6,9 @@ import bizUdpGothicSubset from "./scripts/font-subset.ts";
 import { stripBase, stripLocale } from "./src/lib/paths.ts";
 import { lastModified } from "./src/lib/seo.ts";
 
-// GitHub Pages project site: https://0-draft.github.io/vpn-is-the-door/
+// GitHub Pages project site: https://0-draft.github.io/ransomware-via-vpn/
 const site = process.env.SITE_URL ?? "https://0-draft.github.io";
-const base = process.env.BASE_PATH ?? "/vpn-is-the-door";
+const base = process.env.BASE_PATH ?? "/ransomware-via-vpn";
 
 // Sitemap lastmod: the newest revision that touched the page (src/data/revisions.ts),
 // the same date as the page's revision list and its JSON-LD dateModified.

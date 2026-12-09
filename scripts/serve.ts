@@ -1,4 +1,4 @@
-// Serve dist/ the way GitHub Pages does: under /vpn-is-the-door/, index.html
+// Serve dist/ the way GitHub Pages does: under /ransomware-via-vpn/, index.html
 // for directories, 404.html for misses, gzip for text. Used by Playwright,
 // scripts/lighthouse.ts and local checks.
 import { createReadStream, existsSync, statSync } from "node:fs";
@@ -6,7 +6,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { extname, join, normalize } from "node:path";
 import { createGzip } from "node:zlib";
 
-const BASE = "/vpn-is-the-door";
+const BASE = "/ransomware-via-vpn";
 const ROOT = join(import.meta.dirname, "..", "dist");
 const port = Number(process.env.PORT ?? 4322);
 const TYPES: Record<string, string> = {

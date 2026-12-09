@@ -19,12 +19,12 @@ describe("pageKind", () => {
 });
 
 describe("inLang", () => {
-  const b = "/vpn-is-the-door/";
+  const b = "/ransomware-via-vpn/";
   it("keeps results in the reader's language", () => {
-    expect(inLang("/vpn-is-the-door/the-doors/", "en", b)).toBe(true);
-    expect(inLang("/vpn-is-the-door/ja/the-doors/", "en", b)).toBe(false);
-    expect(inLang("/vpn-is-the-door/ja/", "ja", b)).toBe(true);
-    expect(inLang("/vpn-is-the-door/", "ja", b)).toBe(false);
+    expect(inLang("/ransomware-via-vpn/the-doors/", "en", b)).toBe(true);
+    expect(inLang("/ransomware-via-vpn/ja/the-doors/", "en", b)).toBe(false);
+    expect(inLang("/ransomware-via-vpn/ja/", "ja", b)).toBe(true);
+    expect(inLang("/ransomware-via-vpn/", "ja", b)).toBe(false);
     expect(inLang("/ja/x/", "ja", "/")).toBe(true);
     expect(inLang("/japan/", "ja", "/")).toBe(false);
   });

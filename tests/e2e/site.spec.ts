@@ -9,7 +9,7 @@ test.describe("home", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("The door was the VPN");
     await page.getByRole("link", { name: /Switch to Japanese/ }).click();
-    await expect(page).toHaveURL(/\/vpn-is-the-door\/ja\/$/);
+    await expect(page).toHaveURL(/\/ransomware-via-vpn\/ja\/$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("扉はVPNだった");
   });

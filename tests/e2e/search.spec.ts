@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const BASE = "/vpn-is-the-door/";
+const BASE = "/ransomware-via-vpn/";
 const hrefs = (page: Page) =>
   page
     .locator("[data-search-results] [role=option]")

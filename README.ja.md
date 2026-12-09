@@ -6,7 +6,7 @@
 
 2025年、侵入経路が判明した国内のランサムウェア被害92件のうち61件は VPN 機器からの侵入だった。不審メールは2件にとどまる。このサイトは、架空の会社1社の平面図を使ってその理由を示す。経営層向けの要旨から、技術者が見るべきログまでを扱う。
 
-**読む:** <https://0-draft.github.io/vpn-is-the-door/ja/>（English: <https://0-draft.github.io/vpn-is-the-door/>）
+**読む:** <https://0-draft.github.io/ransomware-via-vpn/ja/>（English: <https://0-draft.github.io/ransomware-via-vpn/>）
 
 ## 構成
 
@@ -40,9 +40,9 @@ Node.js 24 以上と pnpm 12 が必要。
 
 ```bash
 pnpm install
-pnpm dev                 # http://localhost:4321/vpn-is-the-door/
+pnpm dev                 # http://localhost:4321/ransomware-via-vpn/
 pnpm build               # dist/ に静的サイト、dist/og/ に OG 画像、続けて dist/pagefind/ に検索索引を出力
-pnpm preview             # GitHub Pages と同じく /vpn-is-the-door/ 配下で dist/ を配信
+pnpm preview             # GitHub Pages と同じく /ransomware-via-vpn/ 配下で dist/ を配信
 pnpm lint                # Biome
 pnpm check               # astro check
 pnpm test                # Vitest（データ、図形、操作ロジック）
@@ -67,7 +67,7 @@ pnpm perf                # Lighthouse（モバイル、3回の中央値）で予
 
 ## 訂正
 
-数字、日付、出典の帰属に誤りがあれば、それを示す資料を添えて issue を立ててほしい。訂正は[出典と方法](https://0-draft.github.io/vpn-is-the-door/ja/sources/)ページの改訂履歴に記録する。
+数字、日付、出典の帰属に誤りがあれば、それを示す資料を添えて issue を立ててほしい。訂正は[出典と方法](https://0-draft.github.io/ransomware-via-vpn/ja/sources/)ページの改訂履歴に記録する。
 
 ## ライセンス
 
