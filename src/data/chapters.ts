@@ -2,8 +2,10 @@ import type { Lang } from "../lib/paths";
 
 export type Scale = "1:500" | "1:100" | "1:5";
 
+export type ChapterId = "where" | "after" | "doors" | "cases" | "engineering" | "what";
+
 export interface Chapter {
-  id: string;
+  id: ChapterId;
   num: number;
   path: string;
   scales: Scale[];
@@ -64,7 +66,7 @@ export const CHAPTERS: Chapter[] = [
   },
 ];
 
-export function chapterById(id: string): Chapter {
+export function chapterById(id: ChapterId): Chapter {
   const c = CHAPTERS.find((x) => x.id === id);
   if (!c) throw new Error(`unknown chapter: ${id}`);
   return c;

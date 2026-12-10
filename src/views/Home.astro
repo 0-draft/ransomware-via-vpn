@@ -180,12 +180,12 @@ const copy = {
             <li>
               <a href={href(c.path)}>
                 <span class="toc-kp">
-                  <KeyPlan chapter={c.id as "where"} />
+                  <KeyPlan chapter={c.id} />
                 </span>
                 <span class="toc-n num">{chapterLabel(lang, c.num)}</span>
                 <span class="toc-t">{c.title[lang]}</span>
                 <span class="toc-dots" aria-hidden="true" />
-                <span class="toc-s mono">{c.scales.map((x) => `S=${x}`).join(" ")}</span>
+                <span class="toc-s mono" data-pagefind-ignore>{c.scales.map((x) => `S=${x}`).join(" ")}</span>
               </a>
             </li>
           ))
@@ -320,21 +320,32 @@ const copy = {
     font-size: 0.875rem;
     white-space: nowrap;
   }
+  /* phones: key plan on the left, number, title and scale stacked on the right */
   @media (max-width: 40em) {
     .toc a {
-      flex-wrap: wrap;
-      column-gap: 0.6rem;
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      grid-template-areas: "kp n" "kp t" "kp s";
+      column-gap: 0.75rem;
+      row-gap: 0.1rem;
+      align-items: start;
+    }
+    .toc-kp {
+      grid-area: kp;
+      align-self: center;
+    }
+    .toc-n {
+      grid-area: n;
+    }
+    .toc-t {
+      grid-area: t;
+    }
+    .toc-s {
+      grid-area: s;
+      white-space: normal;
     }
     .toc-dots {
       display: none;
-    }
-    .toc-n {
-      flex-basis: auto;
-    }
-    .toc-s {
-      flex-basis: 100%;
-      padding-inline-start: 6.1rem;
-      margin-block-start: -0.9rem;
     }
   }
 </style>
