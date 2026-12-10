@@ -11,6 +11,7 @@ import OpeningNotes from "../../../components/ch1/OpeningNotes.astro";
 import OpeningPlan from "../../../components/ch1/OpeningPlan.astro";
 import RouteTable from "../../../components/ch1/RouteTable.astro";
 import ShareBars from "../../../components/ch1/ShareBars.astro";
+import TwoEntrances from "../../../components/ch1/TwoEntrances.astro";
 import UnitBlocks from "../../../components/ch1/UnitBlocks.astro";
 import RouteBars from "../../../components/RouteBars.astro";
 import SectionCut from "../../../components/SectionCut.astro";
@@ -62,11 +63,17 @@ NPA does not define its labels. The label names the device: a VPN answer covers 
 
 <SourceLine lang="en" ids={["npa-r7-en"]} />
 
+## Email passes reception. The VPN does not
+
+<Fig lang="en" n="1-3" caption="Two ways into the same building. Email meets the reception filter and the PC's antivirus; the VPN door opens into the corridor behind reception" composite nts>
+  <TwoEntrances lang="en" uid="c1-two" />
+</Fig>
+
 ## Email was 24 of 485 cases in five years
 
 Email was the smallest of the four routes in every year from 2021 to 2025.
 
-<Fig lang="en" n="1-3" caption="Intrusion routes, 2021–2025 combined. One square per case" sources={["npa-r8h1-data"]}>
+<Fig lang="en" n="1-4" caption="Intrusion routes, 2021–2025 combined. One square per case" sources={["npa-r8h1-data"]}>
   <UnitBlocks lang="en" total={C1.five.n} groups={[
     { label: "VPN appliance", count: C1.five.vpn, tone: "hot" },
     { label: "Remote desktop", count: C1.five.rdp, tone: "ink" },
@@ -89,7 +96,7 @@ The table records the opening and not where a password came from. A password sto
 
 ## VPN has been the largest opening every year since 2021
 
-<Fig lang="en" n="1-4" caption="VPN appliances as a share of known intrusion routes, by year. 2026 H1 is hatched: a half-year with 36 answers" sources={["npa-r8h1-data", "npa-r4", "npa-r5", "npa-r6-data", "npa-r7-data"]}>
+<Fig lang="en" n="1-5" caption="VPN appliances as a share of known intrusion routes, by year. 2026 H1 is hatched: a half-year with 36 answers" sources={["npa-r8h1-data", "npa-r4", "npa-r5", "npa-r6-data", "npa-r7-data"]}>
   <RouteBars lang="en" />
   <table slot="data">
     <thead>
@@ -121,7 +128,7 @@ NPA recorded {HEADLINE.reports2026h1} ransomware reports in the first half of 20
 
 ## 143 of 226 victims were SMEs
 
-<Fig lang="en" n="1-5" caption="2025 ransomware victims by organization size, one square per report" sources={["npa-r7-data"]}>
+<Fig lang="en" n="1-6" caption="2025 ransomware victims by organization size, one square per report" sources={["npa-r7-data"]}>
   <UnitBlocks lang="en" total={C1.reports} groups={[
     { label: "SMEs", count: C1.sme, tone: "ink" },
     { label: "Large companies", count: SIZE_YEARS[3]?.large ?? 0, tone: "faint" },
@@ -154,7 +161,7 @@ Minato Precision, the fictional company on the plans, has 280 staff, one head of
 
 ## 203 of 344 entry devices were missing patches
 
-<Fig lang="en" n="1-6" caption="Devices used as the intrusion route that had security patches not yet applied, by year" sources={["npa-r8h1-data"]}>
+<Fig lang="en" n="1-7" caption="Devices used as the intrusion route that had security patches not yet applied, by year" sources={["npa-r8h1-data"]}>
   <ShareBars lang="en" rows={[
     ...PATCH_YEARS.map((p) => ({ label: p.label.en, n: p.n, parts: [{ count: p.unpatched, tone: "ink" }] })),
     { label: "2022–2025", n: C1.unpatched.n, parts: [{ count: C1.unpatched.yes, tone: "ink" }], total: true },
@@ -186,7 +193,7 @@ The other {C1.unpatched.n - C1.unpatched.yes} devices ({C1.patchedPct}%) were fu
 
 ## VPN and remote desktop combined
 
-<Fig lang="en" n="1-7" caption="VPN appliances and remote desktop combined, as a share of known intrusion routes" sources={["npa-r8h1-data", "npa-r7-data"]}>
+<Fig lang="en" n="1-8" caption="VPN appliances and remote desktop combined, as a share of known intrusion routes" sources={["npa-r8h1-data", "npa-r7-data"]}>
   <ShareBars lang="en" keys={["VPN", "RDP"]} rows={ROUTE_YEARS.map((r) => ({
     label: r.label.en,
     n: r.n,
@@ -223,7 +230,7 @@ Both exist so that people outside can work on the inside, and both accept connec
 
 Verizon's Data Breach Investigations Report (DBIR) counts breaches worldwide. Its dataset and categories differ from NPA's, so the percentages cannot be compared.
 
-<Fig lang="en" n="1-8" caption="Verizon DBIR executive summaries, 2025 and 2026 editions" sources={["dbir-2025", "dbir-2026"]}>
+<Fig lang="en" n="1-9" caption="Verizon DBIR executive summaries, 2025 and 2026 editions" sources={["dbir-2025", "dbir-2026"]}>
   <div class="table-scroll" tabindex="0">
     <table>
       <thead>

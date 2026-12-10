@@ -11,6 +11,7 @@ import OpeningNotes from "../../../components/ch1/OpeningNotes.astro";
 import OpeningPlan from "../../../components/ch1/OpeningPlan.astro";
 import RouteTable from "../../../components/ch1/RouteTable.astro";
 import ShareBars from "../../../components/ch1/ShareBars.astro";
+import TwoEntrances from "../../../components/ch1/TwoEntrances.astro";
 import UnitBlocks from "../../../components/ch1/UnitBlocks.astro";
 import RouteBars from "../../../components/RouteBars.astro";
 import SectionCut from "../../../components/SectionCut.astro";
@@ -62,11 +63,17 @@ import { C1, PATCH_2026H1, PATCH_YEARS, remote, SIZE_2026H1, SIZE_YEARS, sizeTot
 
 <SourceLine lang="ja" ids={["npa-r7-en"]} />
 
+## メールは受付を通り、VPN は通らない
+
+<Fig lang="ja" n="1-3" caption="同じ建物の2つの入口。メールは受付のフィルタと PC のウイルス対策ソフトを通り、VPN の扉は受付の奥の廊下に出る" composite nts>
+  <TwoEntrances lang="ja" uid="c1-two" />
+</Fig>
+
 ## 5年間でメールは485件中24件
 
 2021年から2025年まで、メールはどの年も4区分で最も少ない。
 
-<Fig lang="ja" n="1-3" caption="侵入経路、2021〜2025年の合計。四角1つが1件" sources={["npa-r8h1-data"]}>
+<Fig lang="ja" n="1-4" caption="侵入経路、2021〜2025年の合計。四角1つが1件" sources={["npa-r8h1-data"]}>
   <UnitBlocks lang="ja" total={C1.five.n} groups={[
     { label: "VPN 機器", count: C1.five.vpn, tone: "hot" },
     { label: "リモートデスクトップ", count: C1.five.rdp, tone: "ink" },
@@ -89,7 +96,7 @@ import { C1, PATCH_2026H1, PATCH_YEARS, remote, SIZE_2026H1, SIZE_YEARS, sizeTot
 
 ## 2021年から毎年、VPN 機器が最多
 
-<Fig lang="ja" n="1-4" caption="侵入経路に占める VPN 機器の割合（年別）。2026年上半期は斜線で示す（半年分、回答36件）" sources={["npa-r8h1-data", "npa-r4", "npa-r5", "npa-r6-data", "npa-r7-data"]}>
+<Fig lang="ja" n="1-5" caption="侵入経路に占める VPN 機器の割合（年別）。2026年上半期は斜線で示す（半年分、回答36件）" sources={["npa-r8h1-data", "npa-r4", "npa-r5", "npa-r6-data", "npa-r7-data"]}>
   <RouteBars lang="ja" />
   <table slot="data">
     <thead>
@@ -121,7 +128,7 @@ import { C1, PATCH_2026H1, PATCH_YEARS, remote, SIZE_2026H1, SIZE_YEARS, sizeTot
 
 ## 被害226件のうち143件が中小企業
 
-<Fig lang="ja" n="1-5" caption="2025年のランサムウェア被害、組織の規模別。四角1つが報告1件" sources={["npa-r7-data"]}>
+<Fig lang="ja" n="1-6" caption="2025年のランサムウェア被害、組織の規模別。四角1つが報告1件" sources={["npa-r7-data"]}>
   <UnitBlocks lang="ja" total={C1.reports} groups={[
     { label: "中小企業", count: C1.sme, tone: "ink" },
     { label: "大企業", count: SIZE_YEARS[3]?.large ?? 0, tone: "faint" },
@@ -154,7 +161,7 @@ import { C1, PATCH_2026H1, PATCH_YEARS, remote, SIZE_2026H1, SIZE_YEARS, sizeTot
 
 ## 侵入口の機器344件のうち203件にパッチ未適用
 
-<Fig lang="ja" n="1-6" caption="侵入経路とされる機器のうち、未適用のセキュリティパッチがあったものの割合（年別）" sources={["npa-r8h1-data"]}>
+<Fig lang="ja" n="1-7" caption="侵入経路とされる機器のうち、未適用のセキュリティパッチがあったものの割合（年別）" sources={["npa-r8h1-data"]}>
   <ShareBars lang="ja" rows={[
     ...PATCH_YEARS.map((p) => ({ label: p.label.ja, n: p.n, parts: [{ count: p.unpatched, tone: "ink" }] })),
     { label: "2022〜2025年", n: C1.unpatched.n, parts: [{ count: C1.unpatched.yes, tone: "ink" }], total: true },
@@ -186,7 +193,7 @@ import { C1, PATCH_2026H1, PATCH_YEARS, remote, SIZE_2026H1, SIZE_YEARS, sizeTot
 
 ## VPN 機器とリモートデスクトップの合計
 
-<Fig lang="ja" n="1-7" caption="VPN 機器とリモートデスクトップの合計が侵入経路に占める割合（年別）" sources={["npa-r8h1-data", "npa-r7-data"]}>
+<Fig lang="ja" n="1-8" caption="VPN 機器とリモートデスクトップの合計が侵入経路に占める割合（年別）" sources={["npa-r8h1-data", "npa-r7-data"]}>
   <ShareBars lang="ja" keys={["VPN 機器", "RDP"]} rows={ROUTE_YEARS.map((r) => ({
     label: r.label.ja,
     n: r.n,
@@ -223,7 +230,7 @@ import { C1, PATCH_2026H1, PATCH_YEARS, remote, SIZE_2026H1, SIZE_YEARS, sizeTot
 
 Verizon の Data Breach Investigations Report（DBIR）は世界の情報漏洩事案を集計している。データの集め方も区分も警察庁と違うので、割合は比べられない。
 
-<Fig lang="ja" n="1-8" caption="Verizon DBIR エグゼクティブサマリー 2025年版と2026年版" sources={["dbir-2025", "dbir-2026"]}>
+<Fig lang="ja" n="1-9" caption="Verizon DBIR エグゼクティブサマリー 2025年版と2026年版" sources={["dbir-2025", "dbir-2026"]}>
   <div class="table-scroll" tabindex="0">
     <table>
       <thead>
