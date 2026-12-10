@@ -188,7 +188,7 @@ export const wide: Layout = {
       [420, 340],
       [420, 236],
     ],
-    filter: { x: 542, y: 470, w: 76, h: 40 },
+    filter: { x: 440, y: 422, w: 160, h: 36 },
   },
   labelSize: 18,
 };

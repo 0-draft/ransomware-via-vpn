@@ -25,8 +25,12 @@ export const FIXTURE_LABEL = {
   pcs: { en: ["Staff PCs"], ja: ["社員の PC"] },
 } as const;
 
-// Fig. 1-3: the reception's mail filter, a fixture shown only with the email route
-export const FILTER_LABEL = { en: "Filter", ja: "フィルタ" } as const;
+// Fig. 1-3: the reception's mail filter, a fixture shown only with the email route.
+// The wide plan has room for the long form, which also stands in for the room name.
+export const FILTER_LABEL = {
+  wide: { en: "Reception filter", ja: "受付のフィルタ" },
+  tall: { en: "Filter", ja: "フィルタ" },
+} as const;
 
 // Two lines: the drawing's name for the opening, then what it stands for.
 export const OPENING_LABEL: Record<OpeningId, Record<Lang, [string, string]>> = {

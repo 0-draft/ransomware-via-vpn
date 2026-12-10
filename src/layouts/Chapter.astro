@@ -50,6 +50,11 @@ const { prev, next } = c ? neighbours(c.id) : { prev: undefined, next: undefined
       {
         (c || parentTitle) && (
           <p class="ch-kicker">
+            {c && (
+              <span class="ch-kp">
+                <KeyPlan chapter={c.id} />
+              </span>
+            )}
             {
               parentTitle && parentPath ? (
                 <a href={localePath(lang, parentPath, base)}>{parentTitle}</a>
@@ -58,11 +63,6 @@ const { prev, next } = c ? neighbours(c.id) : { prev: undefined, next: undefined
               )
             }
             {c?.scales.map((s) => <Scale s={s} />)}
-            {c && (
-              <span class="ch-kp">
-                <KeyPlan chapter={c.id} />
-              </span>
-            )}
           </p>
         )
       }

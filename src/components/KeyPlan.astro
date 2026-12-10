@@ -5,9 +5,10 @@
 //   where: the tallies outside each opening (from the same statistic as Fig. 0-1)
 //   after: the full route, rooms hatched as compromised
 //   doors: the route to the door, and a detail reference circle on the door
-//   cases: the outer wall only (one opening per case, design §4.4)
-//   engineering: a section line cut through the door
-//   what: the door closed, the route stopped outside it
+//   cases: the outer wall with its VPN door and the route to it, inner walls
+//          faint (one opening per case, design §4.4)
+//   engineering: a section line cut through the door, with section marks at both ends
+//   what: the door closed, the route stopped outside it at an ink stop line
 // No text: the row or heading beside it names the chapter (aria-hidden).
 import type { ChapterId } from "../data/chapters";
 import { latest } from "../data/stats";
@@ -57,7 +58,9 @@ const vpnX = o.x + o.w;
         ))
   }
   <rect class="kp-wall" x={o.x} y={o.y} width={o.w} height={o.h} />
-  {chapter !== "cases" && l.innerWalls.map(([a, b]) => <line class="kp-iwall" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)}
+  {l.innerWalls.map(([a, b]) => (
+    <line class={chapter === "cases" ? "kp-iwall kp-faint" : "kp-iwall"} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />
+  ))}
   {
     openings.map((d) => {
       const g = gapRect(d, WALL * 2 + 4);
@@ -82,8 +85,23 @@ const vpnX = o.x + o.w;
   {chapter === "after" && <polyline class="kp-route" points={pts(routeAll)} />}
   {(chapter === "doors" || chapter === "cases") && <polyline class="kp-route" points={pts(l.route.in.slice(0, 2))} />}
   {chapter === "doors" && <circle class="kp-ref" cx={vpnX} cy="340" r="80" />}
-  {chapter === "engineering" && <line class="kp-cut" x1={vpnX - 120} y1="340" x2={vpnX + 150} y2="340" />}
-  {chapter === "what" && <polyline class="kp-route kp-stopped" points={pts([l.route.in[0] as Pt, [vpnX + 24, 340]])} />}
+  {
+    chapter === "engineering" && (
+      <g>
+        <line class="kp-cut" x1={vpnX - 150} y1="340" x2={vpnX + 150} y2="340" />
+        <polyline class="kp-mark" points={pts([[vpnX - 150, 340], [vpnX - 150, 260], [vpnX - 100, 260]])} />
+        <polyline class="kp-mark" points={pts([[vpnX + 150, 340], [vpnX + 150, 260], [vpnX + 100, 260]])} />
+      </g>
+    )
+  }
+  {
+    chapter === "what" && (
+      <g>
+        <polyline class="kp-route kp-stopped" points={pts([l.route.in[0] as Pt, [vpnX + 60, 340]])} />
+        <line class="kp-mark" x1={vpnX + 44} y1="280" x2={vpnX + 44} y2="400" />
+      </g>
+    )
+  }
 </svg>
 
 <style>
@@ -138,7 +156,16 @@ const vpnX = o.x + o.w;
   }
   .kp-cut {
     stroke: var(--ink);
-    stroke-width: 10;
-    stroke-dasharray: 60 16 12 16;
+    stroke-width: 20;
+    stroke-dasharray: 90 24 18 24;
+  }
+  .kp-mark {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 22;
+  }
+  .kp-faint {
+    stroke: var(--line);
+    stroke-width: 5;
   }
 </style>

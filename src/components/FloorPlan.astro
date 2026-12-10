@@ -84,6 +84,12 @@ function fixtureLabel(l: Layout, id: (typeof fixtureIds)[number]) {
   return { anchor: "middle", lines: lines([r.x + r.w / 2, r.y + r.h / 2 + 6], texts, l.labelSize) };
 }
 
+// Fig. 1-3, tall plan: the staff PCs are unlabelled elsewhere, but the email route ends there
+function pcsCenter(l: Layout): Pt {
+  const r = l.fixtures.find((f) => f.id === "pcs")!.rect;
+  return [r.x + r.w / 2, r.y + r.h / 2];
+}
+
 const stationIds = ["s1", "s2", "s3", "s4"] as const;
 const openingIds = ["vpn", "rdp", "mail", "other"] as const;
 
@@ -96,12 +102,14 @@ function notes(l: Layout) {
   const b = l.rooms.find((r) => r.id === "backup")!;
   const cx = rec.rect.x + rec.rect.w / 2;
   if (l.name === "wide") {
-    const cy = rec.rect.y + 106;
+    // two lines in the reception's right-hand bay, clear of the main entrance door's swing
+    const two = lang === "ja" ? ["受付を", "通らない"] : ["skips", "reception"];
+    const x0 = rec.rect.x + rec.rect.w - 78;
     return {
       bypass: {
-        rect: { x: cx - 88, y: cy - 16, w: 176, h: 26 },
+        rect: { x: x0, y: rec.rect.y + 68, w: 76, h: 48 },
         size: l.labelSize - 3,
-        lines: [{ x: cx, y: cy + 3, text: PLAN_NOTE.bypass[lang] }],
+        lines: lines([x0 + 38, rec.rect.y + 87], two, l.labelSize - 3),
       },
       wiped: { x: b.rect.x + b.rect.w / 2, y: b.rect.y + b.rect.h - 14, s: PLAN_NOTE.wiped[lang] },
     };
@@ -280,6 +288,8 @@ const ids = (l: Layout) => ({
               })}
 
               <g class="mail-only">
+                <path class="route route-mail" d={polyline(l.mail.route)} marker-end={`url(#${id.arrow})`} />
+                {/* drawn over the route, so the route goes into the filter and out the other side */}
                 <rect class="fixture" x={l.mail.filter.x} y={l.mail.filter.y} width={l.mail.filter.w} height={l.mail.filter.h} />
                 <text
                   class="fixture-label"
@@ -288,9 +298,13 @@ const ids = (l: Layout) => ({
                   text-anchor="middle"
                   font-size={l.labelSize}
                 >
-                  {FILTER_LABEL[lang]}
+                  {FILTER_LABEL[l.name][lang]}
                 </text>
-                <path class="route route-mail" d={polyline(l.mail.route)} marker-end={`url(#${id.arrow})`} />
+                {l.name === "tall" && (
+                  <text class="fixture-label" x={pcsCenter(l)[0]} y={pcsCenter(l)[1] + 7} text-anchor="middle" font-size={l.labelSize}>
+                    {FIXTURE_LABEL.pcs[lang][0]}
+                  </text>
+                )}
               </g>
 
               <g class="bypass-note caution-tag">
@@ -353,7 +367,8 @@ const ids = (l: Layout) => ({
   .plan > .plan-wide {
     display: none;
   }
-  @container (min-width: 820px) {
+  /* the wide plan's smallest text is 15 units in a 1100-unit viewBox: 14px from 1030px */
+  @container (min-width: 1030px) {
     .plan > .plan-wide {
       display: block;
     }
@@ -487,7 +502,7 @@ const ids = (l: Layout) => ({
     display: inline;
   }
   .plan[data-show~="mail"] .plan-wide .room-name-reception {
-    transform: translateX(-55px);
+    display: none;
   }
   .plan[data-show~="mail"] .plan-wide .opening-mail {
     transform: translateX(84px);
