@@ -27,6 +27,8 @@ const SHORT: Record<string, { ja: string; en: string }> = {
   "オランダ MIVD・AIVD（NCSC-NL 掲載）": { ja: "オランダ MIVD・AIVD", en: "MIVD and AIVD" },
   "英国 国家サイバーセキュリティセンター（NCSC）": { ja: "英国 NCSC", en: "UK NCSC" },
   "CISA・FBI・MS-ISAC・ASD's ACSC（共同）": { ja: "CISA ほか", en: "CISA and partners" },
+  "大阪急性期・総合医療センター 調査委員会": { ja: "大阪急性期・総合医療センター", en: "Osaka General Medical Center" },
+  "カナダ サイバーセキュリティセンター": { ja: "カナダ サイバーセンター", en: "Canadian Cyber Centre" },
 };
 const first = items[0];
 const shown = first ? (SHORT[first.publisher.ja]?.[lang] ?? first.publisher[lang]) : "";
