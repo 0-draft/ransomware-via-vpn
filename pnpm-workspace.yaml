@@ -8,6 +8,10 @@ overrides:
   "re2js@>=2.2.0 <2.8.7": 2.8.8
   # satori (OG images, build only) pins fflate 0.7.4: GHSA infinite loop on malformed ZIP64
   "fflate@>=0.7.0 <0.7.5": 0.7.5
+  # astro > svgo 4.1.0 and css-select 6.0.0 still allow only css-what ^7: GHSA-2xp8-p559-r942,
+  # GHSA-9j36-46c5-8qff (stack overflow) and a selector re-emit advisory, all fixed in 8.1.0.
+  # 8.0 only went ESM-only; css-select's CJS build loads it through require(esm) on Node 24.
+  "css-what@<8.1.0": 8.1.0
   # subset-font (font subsetting, build only) allows harfbuzzjs ^1.6.1; hold to a release older than two weeks
   "subset-font>harfbuzzjs": 1.6.3
   # rolldown's wasm binding accepts @emnapi 2.0.0-beta, which breaks astro check (astro2tsx):
