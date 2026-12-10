@@ -1,0 +1,166 @@
+---
+// キープラン / key plan: the small plan an architectural sheet carries in its
+// corner, with the part that sheet covers marked. One per chapter, drawn from
+// the same building as Fig. 0-1 (lib/plan.ts "wide"), so the contents list
+// shows where in the story each chapter sits. No text inside: the row beside it
+// names the chapter, so the drawing is decorative (aria-hidden).
+import { wide } from "../lib/plan";
+
+interface Props {
+  chapter: "where" | "after" | "doors" | "cases" | "engineering" | "what";
+}
+
+const { chapter } = Astro.props;
+const l = wide;
+const o = l.outer;
+const pts = (p: readonly (readonly [number, number])[]) => p.map(([x, y]) => `${x},${y}`).join(" ");
+const routeAll = [...l.route.in, ...l.route.toKeys.slice(1), ...l.route.toBackup.slice(1), ...l.route.out.slice(1)];
+const hatched = ["office", "it", "server", "backup", "meeting", "reception", "store"] as const;
+// what-to-do: the route up to the first station, then cut in the corridor
+const cutX = 800;
+---
+
+<svg class="kp" viewBox="150 0 900 560" aria-hidden="true" focusable="false" data-kp={chapter}>
+  {
+    chapter === "after" &&
+      l.rooms
+        .filter((r) => (hatched as readonly string[]).includes(r.id))
+        .map((r) => <rect class="kp-tint" x={r.rect.x} y={r.rect.y} width={r.rect.w} height={r.rect.h} />)
+  }
+  {
+    chapter === "engineering" ? (
+      <g>
+        {/* the door cut open: frame, leaf, intercom, and the section-cut chain line */}
+        <rect class="kp-wallfill" x="440" y="70" width="300" height="430" />
+        <rect class="kp-leaf" x="490" y="110" width="200" height="390" />
+        <rect class="kp-part" x="755" y="250" width="44" height="80" />
+        <rect class="kp-part" x="545" y="20" width="90" height="32" />
+        <circle class="kp-hit" cx="777" cy="290" r="62" />
+        <line class="kp-cut" x1="300" y1="520" x2="900" y2="520" />
+      </g>
+    ) : chapter === "cases" ? (
+      <g>
+        {[0, 1, 2].map((i) => {
+          const x = 190 + i * 285;
+          return (
+            <g>
+              <rect class="kp-outer" x={x} y="150" width="230" height="230" />
+              <rect class="kp-gap" x={x - 12} y="240" width="24" height="50" />
+              <polyline class="kp-route" points={`${x - 70},265 ${x + 70},265`} />
+            </g>
+          );
+        })}
+      </g>
+    ) : (
+      <g>
+        <rect class="kp-outer" x={o.x} y={o.y} width={o.w} height={o.h} />
+        {l.innerWalls.map(([a, b]) => (
+          <line class="kp-inner" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />
+        ))}
+        {/* openings: VPN door (east), main and loading doors (south), RDP window (west) */}
+        <rect class="kp-gap" x={o.x + o.w - 12} y="315" width="24" height="50" />
+        <rect class="kp-gap" x="480" y={o.y + o.h - 12} width="60" height="24" />
+        <rect class="kp-gap" x="760" y={o.y + o.h - 12} width="60" height="24" />
+        <rect class="kp-gap" x={o.x - 12} y="420" width="24" height="60" />
+      </g>
+    )
+  }
+  {
+    chapter === "where" && (
+      <g>
+        {/* the tallies, roughly to proportion: 61 / 19 / 10 / 2 */}
+        <rect class="kp-tally-vpn" x="884" y="300" width="130" height="110" />
+        <rect class="kp-tally" x="110" y="420" width="66" height="60" />
+        <rect class="kp-tally" x="760" y="536" width="60" height="22" />
+        <rect class="kp-tally" x="496" y="536" width="28" height="22" />
+      </g>
+    )
+  }
+  {chapter === "after" && <polyline class="kp-route" points={pts(routeAll)} />}
+  {
+    chapter === "doors" && (
+      <g>
+        <polyline class="kp-route" points={pts(l.route.in.slice(0, 2))} />
+        {/* detail reference: the door is drawn again at a larger scale */}
+        <circle class="kp-hit" cx={o.x + o.w} cy="340" r="78" />
+      </g>
+    )
+  }
+  {
+    chapter === "what" && (
+      <g>
+        <polyline class="kp-route" points={pts([l.route.in[0]!, [cutX, 340]])} />
+        <polyline class="kp-route-off" points={pts([[cutX, 340], ...routeAll.slice(2)])} />
+        <line class="kp-safe" x1={cutX} y1="304" x2={cutX} y2="376" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .kp {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  .kp-outer {
+    fill: var(--room);
+    stroke: var(--wall);
+    stroke-width: 18;
+  }
+  .kp-inner {
+    stroke: var(--wall);
+    stroke-width: 9;
+  }
+  .kp-gap {
+    fill: var(--sheet);
+  }
+  .kp-tint {
+    fill: var(--intruder-tint);
+  }
+  .kp-route,
+  .kp-route-off {
+    fill: none;
+    stroke: var(--intruder);
+    stroke-width: 16;
+    stroke-dasharray: 34 18;
+    stroke-linejoin: round;
+  }
+  .kp-route-off {
+    stroke: var(--line);
+  }
+  .kp-safe {
+    stroke: var(--safe-fill);
+    stroke-width: 26;
+  }
+  .kp-tally-vpn {
+    fill: var(--intruder);
+  }
+  .kp-tally {
+    fill: var(--ink-2);
+  }
+  .kp-hit {
+    fill: none;
+    stroke: var(--intruder);
+    stroke-width: 12;
+  }
+  .kp-wallfill {
+    fill: var(--wall);
+  }
+  .kp-leaf {
+    fill: var(--room);
+    stroke: var(--sheet);
+    stroke-width: 10;
+  }
+  .kp-part {
+    fill: var(--sheet);
+    stroke: var(--ink);
+    stroke-width: 8;
+  }
+  .kp-cut {
+    stroke: var(--ink);
+    stroke-width: 8;
+    stroke-dasharray: 60 14 12 14;
+  }
+</style>
