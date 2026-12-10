@@ -6,6 +6,7 @@ import { latest, pct } from "../data/stats";
 //               the root's data-show attribute (set statically or by a script).
 import {
   countLabel,
+  FILTER_LABEL,
   FIXTURE_LABEL,
   OPENING_LABEL,
   PLAN_NOTE,
@@ -278,6 +279,20 @@ const ids = (l: Layout) => ({
                 );
               })}
 
+              <g class="mail-only">
+                <rect class="fixture" x={l.mail.filter.x} y={l.mail.filter.y} width={l.mail.filter.w} height={l.mail.filter.h} />
+                <text
+                  class="fixture-label"
+                  x={l.mail.filter.x + l.mail.filter.w / 2}
+                  y={l.mail.filter.y + l.mail.filter.h / 2 + 6}
+                  text-anchor="middle"
+                  font-size={l.labelSize}
+                >
+                  {FILTER_LABEL[lang]}
+                </text>
+                <path class="route route-mail" d={polyline(l.mail.route)} marker-end={`url(#${id.arrow})`} />
+              </g>
+
               <g class="bypass-note caution-tag">
                 <rect x={nt.bypass.rect.x} y={nt.bypass.rect.y} width={nt.bypass.rect.w} height={nt.bypass.rect.h} />
                 {nt.bypass.lines.map((ln) => (
@@ -464,6 +479,19 @@ const ids = (l: Layout) => ({
     opacity: 1;
   }
 
+  /* Fig. 1-3: email's route, and labels moved off its path on the wide plan */
+  .plan .mail-only {
+    display: none;
+  }
+  .plan[data-show~="mail"] .mail-only {
+    display: inline;
+  }
+  .plan[data-show~="mail"] .plan-wide .room-name-reception {
+    transform: translateX(-55px);
+  }
+  .plan[data-show~="mail"] .plan-wide .opening-mail {
+    transform: translateX(84px);
+  }
   .plan .station,
   .plan .bypass-note,
   .plan .wiped-note,

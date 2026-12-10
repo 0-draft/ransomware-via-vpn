@@ -15,8 +15,8 @@ export const REVISIONS: Revision[] = [
     rev: 7,
     date: "2026-12-11",
     change: {
-      en: "Each chapter now carries a key plan: a small plan of the building marking the part the chapter covers, in the contents list and next to the chapter heading. Chapter 1 adds Fig. 1-3, the same building drawn twice to compare email through the main entrance with the VPN door (later figures renumbered).",
-      ja: "各章にキープラン（その章が建物のどこを扱うかを示す小さな平面図）を付け、目次と章の見出しに置いた。第1章に図1-3を追加し、正面玄関から入るメールと VPN の扉を同じ建物で並べた（以降の図番号を繰り下げ）。",
+      en: "Each chapter now carries a key plan: the same building drawn small, marking the part the chapter covers. The contents list became a drawing index (key plan, chapter, scale), and each chapter heading line shows its key plan. Chapter 1 adds Fig. 1-3, the same plan drawn twice: email through the main entrance and the reception's filter, and the VPN door into the corridor behind reception (later figures renumbered).",
+      ja: "各章にキープラン（同じ建物を小さく描き、その章が扱う部分に印を付けた図）を付けた。目次をキープラン・章・縮尺を並べた図面目録にし、章の見出しの行にもキープランを置いた。第1章に図 1-3 を追加し、正面玄関から受付のフィルタを通るメールと、受付の奥の廊下に出る VPN の扉を同じ平面図で並べた（以降の図番号を繰り下げ）。",
     },
   },
   {

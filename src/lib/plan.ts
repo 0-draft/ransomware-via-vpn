@@ -65,6 +65,9 @@ export interface Layout {
   stations: Record<StationId, Pt>;
   route: Record<SegmentId, Pt[]>;
   openingLabels: Record<OpeningId, { at: Pt; anchor: "start" | "middle" | "end" }>;
+  // Fig. 1-3 only: email's way in (main entrance, reception, staff PCs) and the
+  // reception's mail filter, drawn as a fixture.
+  mail: { route: Pt[]; filter: Rect };
   labelSize: number;
 }
 
@@ -178,6 +181,15 @@ export const wide: Layout = {
     mail: { at: [510, 560], anchor: "middle" },
     other: { at: [790, 560], anchor: "middle" },
   },
+  mail: {
+    route: [
+      [520, 620],
+      [520, 340],
+      [420, 340],
+      [420, 236],
+    ],
+    filter: { x: 542, y: 470, w: 76, h: 40 },
+  },
   labelSize: 18,
 };
 
@@ -282,6 +294,16 @@ export const tall: Layout = {
     rdp: { at: [308, 60], anchor: "middle" },
     mail: { at: [386, 312], anchor: "start" },
     other: { at: [386, 544], anchor: "start" },
+  },
+  mail: {
+    route: [
+      [470, 350],
+      [218, 350],
+      [218, 290],
+      [150, 290],
+      [150, 242],
+    ],
+    filter: { x: 262, y: 384, w: 92, h: 40 },
   },
   labelSize: 19,
 };
