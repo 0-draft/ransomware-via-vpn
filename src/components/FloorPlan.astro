@@ -104,7 +104,7 @@ function notes(l: Layout) {
   if (l.name === "wide") {
     // two lines in the reception's right-hand bay, clear of the main entrance door's swing
     const two = lang === "ja" ? ["受付を", "通らない"] : ["skips", "reception"];
-    const x0 = rec.rect.x + rec.rect.w - 78;
+    const x0 = rec.rect.x + rec.rect.w - 81;
     return {
       bypass: {
         rect: { x: x0, y: rec.rect.y + 68, w: 76, h: 48 },
@@ -116,9 +116,9 @@ function notes(l: Layout) {
   }
   // tall: two lines, below the swing of the reception and main-entrance doors
   const two = lang === "ja" ? ["受付を", "通らない"] : ["skips", "reception"];
-  const y0 = rec.rect.y + 126;
+  const y0 = rec.rect.y + 128;
   return {
-    bypass: { rect: { x: cx - 56, y: y0, w: 112, h: 52 }, size: 19, lines: lines([cx, y0 + 21], two, 19) },
+    bypass: { rect: { x: cx - 52, y: y0, w: 104, h: 52 }, size: 19, lines: lines([cx, y0 + 21], two, 19) },
     wiped: { x: b.rect.x + b.rect.w / 2 + 18, y: b.rect.y + b.rect.h - 8, s: PLAN_NOTE.wiped[lang] },
   };
 }
