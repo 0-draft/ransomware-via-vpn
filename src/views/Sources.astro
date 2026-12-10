@@ -33,7 +33,7 @@ const method = ja
       },
       {
         what: "CISA KEV カタログ",
-        how: "CISA の公式 GitHub リポジトリ cisagov/kev-data から catalogVersion 2026.10.23（2026-10-23 公開）の JSON を取得し、vendorProject、product、knownRansomwareCampaignUse の各欄を jq で確認した。",
+        how: "CISA の公式 GitHub リポジトリ cisagov/kev-data から catalogVersion 2026.12.10（2026-12-10 公開）の JSON を取得し、vendorProject、product、knownRansomwareCampaignUse の各欄を jq で確認した。",
         rule: "knownRansomwareCampaignUse は後から Unknown が Known に変わることがある。値はこの版のものである。",
       },
       {
@@ -60,7 +60,7 @@ const method = ja
       },
       {
         what: "CISA KEV catalog",
-        how: "The JSON feed at catalogVersion 2026.10.23 (released 2026-10-23), taken from CISA's official GitHub repository cisagov/kev-data. The vendorProject, product and knownRansomwareCampaignUse fields were checked with jq.",
+        how: "The JSON feed at catalogVersion 2026.12.10 (released 2026-12-10), taken from CISA's official GitHub repository cisagov/kev-data. The vendorProject, product and knownRansomwareCampaignUse fields were checked with jq.",
         rule: "CISA can change knownRansomwareCampaignUse from Unknown to Known later. Values are as of that version.",
       },
       {

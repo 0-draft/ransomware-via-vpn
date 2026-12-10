@@ -63,6 +63,7 @@ Research notes for the "VPN is the door" explainer. Compiled 2026-10-25. Every r
 - **Integrity Checker Tool evasion.** CISA found the internal and external ICT "failed to detect compromise" and saw web shells on systems that ICT reported clean. Its lab research says an actor may "maintain persistence despite issuing factory resets and appliance upgrades" ([CISA AA24-060B](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-060b)). In 2025 Mandiant documented malware that rewrote and re-signed the ICT manifest, faked a successful upgrade, and copied itself into the new partition during a real upgrade ([Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/ivanti-connect-secure-vpn-zero-day)).
 - **Patch-diffing.** CVE-2025-22457 was silently fixed as a product bug on 2025-02-11. The attackers "likely studied the patch" and were exploiting unpatched boxes by mid-March ([Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-exploiting-critical-ivanti-vulnerability)).
 - **Oct 2026.** CVE-2026-104935 was chained into unauthenticated root on a fully patched 22.8R2.4 appliance, starting 2026-10-03. The actor used no implant and the ICT did not detect it. A third bug in the chain (privilege escalation) was still unpatched at disclosure ([Volexity](https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/)).
+  - *訂正 2026-12-11: KEV (catalog 2026.12.10) lists the other two bugs of the chain, CVE-2026-118527 (predictable filenames, authenticated file upload) and CVE-2026-111357 (dsinvoked/DSCache privilege escalation to root), as chainable with CVE-2026-104935. Volexity's updated post says Ivanti patched CVE-2026-111357 on 2026-10-29 (fixed in 25.1.1.3 / 22.8R2.6). Both are merged into the CVE-2026-104935 row, as CVE-2026-15410 is into CVE-2026-15409.*
 
 ### Citrix NetScaler ADC / Gateway
 
@@ -232,6 +233,11 @@ Research notes for the "VPN is the door" explainer. Compiled 2026-10-25. Every r
 - Handa Hospital and OGMC attack days are not stated here.
 - The COATHANGER advisory day (2024-02-06) is not confirmed against the NCSC-NL page.
 - CVE-2026-88771 / 88772 / 88779 (NetScaler, KEV Sept-Oct 2026) and CVE-2026-0300 / 0322 (PAN-OS, KEV May and Oct 2026) were seen in KEV but not researched.
+- KEV drift check against catalog 2026.12.10 (2026-12-11). Five new remote-access entries, none added as a row:
+  - CVE-2026-118527, CVE-2026-111357 (Ivanti Connect Secure): merged into CVE-2026-104935 (see the Ivanti notes).
+  - CVE-2026-19868 (SonicOS SSLVPN): bypasses SAML and SAML-enforced MFA for a user with valid credentials for another login method; CVSS 7.1 (SonicWall), PR:L; SonicWall says only "potential exploitation" ([SNWLID-2026-0014](https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014), published 2026-11-06). Not pre-auth and not chained behind a pre-auth bug, so outside the schedule.
+  - CVE-2026-76418 (Cisco ASA/FTD): unauthenticated device reload only; Cisco saw exploitation in October 2026 ([cisco-sa-asaftd-tunnel-dos-s6mgkb75](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-tunnel-dos-s6mgkb75)). Denial of service gives no access.
+  - CVE-2026-0342 (PAN-OS SAML): Palo Alto reports denial of service or requests to internal services and "exploit attempts" (disclosed 2026-12-09); no access through the VPN reported.
 
 ## Sources
 

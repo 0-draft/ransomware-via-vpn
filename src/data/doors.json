@@ -1,9 +1,29 @@
 {
-  "catalogVersion": "2026.10.23",
+  "catalogVersion": "2026.12.10",
   "excluded": [
     {
       "cve": "CVE-2026-8452",
       "reason": "CVSS, vendor bulletin and first-exploitation date are UNVERIFIED in the research; no primary source cited"
+    },
+    {
+      "cve": "CVE-2026-111357",
+      "reason": "Ivanti Connect Secure privilege escalation to root; KEV says it can be chained with CVE-2026-104935, so it is covered in that row"
+    },
+    {
+      "cve": "CVE-2026-118527",
+      "reason": "Ivanti Connect Secure authenticated file upload (predictable filenames); KEV says it can be chained with CVE-2026-104935, so it is covered in that row"
+    },
+    {
+      "cve": "CVE-2026-19868",
+      "reason": "SonicOS SSLVPN SAML/MFA bypass needs valid credentials for another login method (SonicWall SNWLID-2026-0014, PR:L) and is not chained behind a pre-auth bug; outside the schedule's scope"
+    },
+    {
+      "cve": "CVE-2026-76418",
+      "reason": "Cisco ASA/FTD unauthenticated denial of service (device reload) only; gives no access (cisco-sa-asaftd-tunnel-dos-s6mgkb75)"
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "reason": "PAN-OS SAML flaw: vendor reports denial of service or requests to internal services and only 'exploit attempts'; no access through the VPN reported"
     }
   ],
   "products": [
@@ -658,8 +678,8 @@
         }
       ],
       "class": {
-        "en": "Authentication bypass by spoofing, chained into code execution",
-        "ja": "なりすましによる認証回避からのコード実行"
+        "en": "Authentication bypass by spoofing, chained with a file upload (CVE-2026-118527) and a privilege escalation (CVE-2026-111357)",
+        "ja": "なりすましによる認証回避（ファイルアップロード CVE-2026-118527、権限昇格 CVE-2026-111357 と連鎖）"
       },
       "preauth": true,
       "chainedBehind": null,
@@ -683,8 +703,8 @@
       "patch": {
         "enough": false,
         "reason": {
-          "en": "At disclosure one bug in the chain (privilege escalation) still had no fix",
-          "ja": "公表時点で、連鎖の一つ（権限昇格）にはまだ修正がなかった"
+          "en": "At disclosure the privilege escalation in the chain (CVE-2026-111357) had no fix; Ivanti fixed it on 2026-10-29",
+          "ja": "公表時点で、連鎖の一つの権限昇格（CVE-2026-111357）には修正がなかった。Ivanti は2026年10月29日に修正した"
         },
         "source": "doors-volexity-ivanti-2026"
       },

@@ -85,7 +85,7 @@
     "title": "Known Exploited Vulnerabilities Catalog",
     "date": "2026-10-23",
     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-    "locator": "catalogVersion 2026.10.23; VPN/remote-access entries of the chapter 3 door schedule, bug class from NVD CWE and vendor advisories"
+    "locator": "catalogVersion 2026.12.10; VPN/remote-access entries of the chapter 3 door schedule, bug class from NVD CWE and vendor advisories"
   },
   {
     "id": "dbir-2025",

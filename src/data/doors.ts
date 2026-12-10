@@ -1,6 +1,6 @@
 // Chapter 3 door schedule: exploited VPN-appliance flaws, one row per CVE.
 // Facts come from research/vulns.json (cross-checked against CISA KEV
-// catalogVersion 2026.10.23); `part` and `patch` are this site's reading of
+// catalogVersion 2026.12.10); `part` and `patch` are this site's reading of
 // the cited advisories. Pure helpers live here so they can be unit-tested.
 import { z } from "zod";
 import raw from "./doors.json";

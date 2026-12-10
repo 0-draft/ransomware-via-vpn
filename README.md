@@ -27,7 +27,7 @@ The chapters follow the order of an incident:
 ## What every number rests on
 
 - NPA statistics are taken from the National Police Agency's own statistical workbooks (`*_jousei_data.xlsx`), cited by sheet name. Percentages are computed in one place (`src/data/stats.ts`) and unit-tested against NPA's published roundings.
-- Vulnerabilities were checked field by field against the CISA Known Exploited Vulnerabilities catalog (version 2026.10.23). KEV's "Unknown" ransomware flag is shown as unknown, never as "no".
+- Vulnerabilities were checked field by field against the CISA Known Exploited Vulnerabilities catalog (version 2026.12.10). KEV's "Unknown" ransomware flag is shown as unknown, never as "no".
 - Incidents come only from the organization's own statements or official investigation reports. Where an organization said "network device" without naming a VPN, the site says "network device".
 - Minato Precision is fictional and labelled as a composite wherever it appears. It is never mixed into a real case.
 - Anything the research could not confirm from a primary source is left out. The working notes, including what was excluded and why, are in [`research/`](research/).

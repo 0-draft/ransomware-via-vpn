@@ -12,6 +12,15 @@ export interface Revision {
 
 export const REVISIONS: Revision[] = [
   {
+    rev: 8,
+    date: "2026-12-11",
+    change: {
+      en: "Door schedule checked against KEV catalog 2026.12.10. The two other Ivanti bugs in the CVE-2026-104935 chain (CVE-2026-118527, CVE-2026-111357) are named in its row, with the 2026-10-29 fix. Three other new entries were not added: two report no access to the network, and one needs valid credentials.",
+      ja: "建具表を KEV カタログ 2026.12.10 版と照合。CVE-2026-104935 の連鎖を成す Ivanti の残り2件（CVE-2026-118527、CVE-2026-111357）を同じ行に記し、2026年10月29日の修正を加えた。新たに載った他の3件は載せなかった（2件は社内への侵入が報告されておらず、1件は有効な認証情報を要する）。",
+    },
+    pages: ["/the-doors/", "/sources/"],
+  },
+  {
     rev: 7,
     date: "2026-12-11",
     change: {
