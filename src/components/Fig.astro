@@ -117,6 +117,11 @@ const hasData = Astro.slots.has("data");
     column-gap: 1.5rem;
     align-items: baseline;
   }
+  /* a long publisher name ellipsizes instead of pushing the row past a phone's width */
+  .fig-meta > :global(*) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
   .fig-meta > :global([open]) {
     flex-basis: 100%;
   }
