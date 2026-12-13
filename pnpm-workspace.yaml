@@ -19,7 +19,7 @@ overrides:
   "@emnapi/core": "^1.11.3"
   "@emnapi/runtime": "^1.11.3"
 
-# A release must be 2 days old before it can enter the lockfile (minutes): most
+# A release must be 7 days old before it can enter the lockfile (minutes): most
 # hijacked npm releases are pulled within hours. Dependabot adds a 7-day cooldown on
 # top. Raise this once the lockfile has aged; pnpm checks every entry, not only new ones.
-minimumReleaseAge: 2880
+minimumReleaseAge: 10080
