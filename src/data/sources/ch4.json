@@ -237,5 +237,15 @@
     "title": "MITRE breached by nation-state threat actor via Ivanti zero-days",
     "date": "2024-04-22",
     "url": "https://www.helpnetsecurity.com/2024/04/22/mitre-breached/"
+  },
+  {
+    "id": "case-ryomo-4th",
+    "publisher": {
+      "en": "Ryomo Systems",
+      "ja": "両毛システムズ"
+    },
+    "title": "当社社内システムへの不正アクセスに関するお知らせ（第4報）",
+    "date": "2026-10",
+    "url": "https://www.ryomo.co.jp/news/202610_02.html"
   }
 ]

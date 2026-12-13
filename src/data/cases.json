@@ -2059,8 +2059,8 @@
       "ja": "両毛システムズの不正アクセス VPN 機器のアカウントを悪用"
     },
     "seoDescription": {
-      "en": "Aug 12, 2026: an outside party used an account on Ryomo Systems' VPN equipment to get in. Ransomware confirmed; sales and personal data may have leaked.",
-      "ja": "2026年8月12日、外部の第三者が VPN 機器のアカウントを悪用して社内ネットワークに侵入。14日未明に異常を検知し遮断した。ランサムウェア攻撃と確認され、営業・取引・個人の情報が漏洩したおそれがある。"
+      "en": "Aug 12, 2026: an outside party used an account on Ryomo Systems' VPN equipment, then took admin credentials from the AD server. Ransomware confirmed.",
+      "ja": "2026年8月12日、外部の第三者が VPN 機器のアカウントを悪用して社内ネットワークに侵入し、認証サーバ（AD）で管理者アカウントの認証情報を窃取した。8月19日にランサムウェア攻撃と判明。営業・取引・個人の情報が漏洩したおそれがある。"
     },
     "country": "JP",
     "sector": {
@@ -2078,28 +2078,24 @@
     "detected": "2026-08-14",
     "disclosed": "2026-08-15",
     "opening": "vpn",
-    "openingNote": {
-      "en": "The company's page was under maintenance when checked; the wording comes from its third report as archived on 2026-10-16.",
-      "ja": "会社のページは確認時にメンテナンス中だった。表現は2026年10月16日に保存された第3報による。"
-    },
     "product": null,
     "cve": [],
     "vectorWording": {
-      "en": "The company's third report: on August 12, 2026, \"an outside third party misused an account on network connection equipment (VPN) and intruded into the internal network.\"",
-      "ja": "会社の第3報は、2026年8月12日に「外部の第三者がネットワーク接続機器（VPN）のアカウントを悪用し、社内ネットワークへ侵入」したとしている。"
+      "en": "The company's fourth report: the incident was a ransomware attack, and on August 12, 2026, the intruder \"misused an account on network connection equipment (VPN) and intruded into the internal network.\"",
+      "ja": "会社の第4報は、本事案はランサムウェア攻撃であり、2026年8月12日に「ネットワーク接続機器（VPN）のアカウントを悪用して社内ネットワークへ侵入した」としている。"
     },
-    "vectorSource": "case-ryomo-3rd",
+    "vectorSource": "case-ryomo-4th",
     "cause": {
       "en": "An outside third party misused an account on the company's VPN equipment to enter the internal network.",
       "ja": "外部の第三者が VPN 機器のアカウントを悪用して社内ネットワークに入った。"
     },
     "summary": {
-      "en": "On August 12, 2026, an outside party used an account on Ryomo Systems' VPN equipment to enter its internal network. Early on August 14, internal monitoring flagged an anomaly, and the company cut the network. Outside specialists confirmed a ransomware attack. Sales, transaction and personal data may have leaked.",
-      "ja": "2026年8月12日、外部の第三者が両毛システムズの VPN 機器のアカウントを使って社内ネットワークに入った。8月14日未明、社内の死活監視が異常を検知し、会社はネットワークを遮断した。外部専門機関はランサムウェア攻撃と確認した。営業情報、取引情報、個人情報が漏洩したおそれがある。"
+      "en": "On August 12, 2026, an outside party used an account on Ryomo Systems' VPN equipment to enter its internal network, then reached the authentication server (Active Directory) and stole administrator credentials. Early on August 14, internal monitoring flagged an anomaly, and the company cut the network. On August 19 the attack was found to be ransomware. Sales, transaction and personal data may have leaked.",
+      "ja": "2026年8月12日、外部の第三者が両毛システムズの VPN 機器のアカウントを使って社内ネットワークに入り、認証サーバ（AD）で管理者アカウントの認証情報を窃取した。8月14日未明、社内の死活監視が異常を検知し、会社はネットワークを遮断した。8月19日にランサムウェア攻撃と判明した。営業情報、取引情報、個人情報が漏洩したおそれがある。"
     },
     "after": {
-      "en": "Outside specialists confirmed a ransomware attack and found traces of unauthorized access on some servers.",
-      "ja": "外部専門機関がランサムウェア攻撃であることを確認し、一部のサーバで第三者による不正アクセスの痕跡を確認した。"
+      "en": "The intruder accessed the authentication server (Active Directory), stole administrator account credentials, explored the internal network and accessed servers.",
+      "ja": "侵入者は認証サーバ（AD）にアクセスして管理者アカウントの認証情報を窃取し、内部ネットワークの探索やサーバへのアクセスを行った。"
     },
     "impact": {
       "en": "Sales, transaction and personal data may have leaked, including data on clients' customers, businesses that contacted the company, individual customers and employees. The company is contacting the people affected.",
@@ -2114,32 +2110,41 @@
         "status": "stated",
         "en": "Entry was by misusing an account on the VPN equipment.",
         "ja": "VPN 機器のアカウントを悪用して侵入された。",
-        "source": "case-ryomo-3rd"
+        "source": "case-ryomo-4th"
       },
       {
         "status": "stated",
-        "en": "Traces of unauthorized access were found on some servers.",
-        "ja": "一部のサーバで不正アクセスの痕跡が確認された。",
-        "source": "case-ryomo-3rd"
+        "en": "Administrator credentials were stolen from the authentication server (Active Directory).",
+        "ja": "認証サーバ（AD）で管理者アカウントの認証情報が窃取された。",
+        "source": "case-ryomo-4th"
       },
       {
         "status": "unknown",
-        "en": "How the account was obtained, and whether multi-factor authentication was in place.",
-        "ja": "アカウントがどのように入手されたか、多要素認証があったかどうか。",
-        "source": "case-ryomo-3rd"
+        "en": "How the VPN account was obtained, and whether multi-factor authentication was in place.",
+        "ja": "VPN のアカウントがどのように入手されたか、多要素認証があったかどうか。",
+        "source": "case-ryomo-4th"
       }
     ],
     "conclusion": {
-      "en": "The company's third report states that an outside party misused a VPN account to enter on August 12, and that the attack was detected by internal monitoring early on August 14.",
-      "ja": "会社の第3報は、外部の第三者が8月12日に VPN のアカウントを悪用して侵入し、8月14日未明に社内の死活監視で検知されたとしている。"
+      "en": "The company's fourth report states that an outside party misused a VPN account to enter on August 12, stole administrator credentials from the Active Directory server, and that the attack was found to be ransomware on August 19.",
+      "ja": "会社の第4報は、外部の第三者が8月12日に VPN のアカウントを悪用して侵入し、AD で管理者アカウントの認証情報を窃取したとし、8月19日にランサムウェア攻撃と判明したとしている。"
     },
     "recommendations": {
       "by": {
-        "en": "Company",
-        "ja": "会社"
+        "en": "Company (planned measures)",
+        "ja": "会社（今後の対応）"
       },
-      "items": [],
-      "sources": []
+      "items": [
+        {
+          "en": "Make the methods for remote connection from outside stricter.",
+          "ja": "外部からのリモート接続方法を厳格化する。"
+        },
+        {
+          "en": "Strengthen system defenses and security monitoring.",
+          "ja": "システム防御とセキュリティ監視体制を強化する。"
+        }
+      ],
+      "sources": ["case-ryomo-4th"]
     },
     "events": [
       {
@@ -2150,7 +2155,7 @@
         },
         "event_en": "Misuses an account on the VPN equipment and enters the internal network.",
         "event_ja": "ネットワーク接続機器（VPN）のアカウントを悪用し、社内ネットワークへ侵入。",
-        "source": "case-ryomo-3rd"
+        "source": "case-ryomo-4th"
       },
       {
         "date": "2026-08-14",
@@ -2173,6 +2178,16 @@
         "source": "case-ryomo-3rd"
       },
       {
+        "date": "2026-08-19",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "The attack is found to be ransomware.",
+        "event_ja": "ランサムウェア攻撃であることが判明。",
+        "source": "case-ryomo-4th"
+      },
+      {
         "date": "2026-09-25",
         "actor": {
           "en": "Company",
@@ -2181,9 +2196,29 @@
         "event_en": "Third report states the VPN account as the route.",
         "event_ja": "第3報で VPN のアカウントによる侵入を公表。",
         "source": "case-ryomo-scan"
+      },
+      {
+        "date": "2026-09-28",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Receives the forensic investigation report.",
+        "event_ja": "フォレンジック調査結果報告を受領。",
+        "source": "case-ryomo-4th"
+      },
+      {
+        "date": "2026-10",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Fourth report: administrator credentials stolen from the authentication server.",
+        "event_ja": "第4報で、認証サーバ（AD）での管理者アカウントの認証情報の窃取を公表。",
+        "source": "case-ryomo-4th"
       }
     ],
-    "sources": ["case-ryomo-3rd", "case-ryomo-scan"]
+    "sources": ["case-ryomo-3rd", "case-ryomo-4th", "case-ryomo-scan"]
   },
   {
     "slug": "colonial-pipeline",
