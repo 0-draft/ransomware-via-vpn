@@ -18,8 +18,11 @@ Status key: **confirmed** means the stated vector is in a primary source as desc
 | 8 | 穴吹興産 / あなぶきグループ | JP | 2026-02-03 | 2026-02-04; 2026-04-03 | Vulnerability in "our communications equipment" (type undisclosed) | not stated | confirmed (device type undisclosed) | Data on leak site; ~210k files from group company |
 | 9 | YCC情報システム | JP | 2026-04-02 | 2026-04-03; 2026-05-20 | Network-device admin credentials guessed/obtained (type undisclosed) | n/a | confirmed (device type undisclosed) | Up to ~1M records across ~20 client orgs (press) |
 | 10 | 精電舎電子工業 | JP | 2026-04-08 / 04-22 | 2026-05-07; 2026-07-21 | "Intruded from the VPN" | not stated | confirmed | Most servers encrypted; AD data exfiltrated |
-| 11 | 両毛システムズ | JP | 2026-08-12 | 2026-08-15; 2026-09-25 | Misused account on "network connection equipment (VPN)" | n/a | confirmed (3rd report, archived copy) | Sales, transaction and personal data possibly leaked |
-| 12 | ワシントンホテル | JP | 2026-02-13 | 2026-02-14; final 2026-09-07 | "External connection equipment" (secondary only) | — | **UNVERIFIED** | Some servers encrypted; restored from backup |
+| 11 | 両毛システムズ | JP | 2026-08-12 | 2026-08-15; 4th 2026-10 | Misused account on "network connection equipment (VPN)"; then admin credentials from AD | n/a | confirmed (4th report) | Sales, transaction and personal data possibly leaked |
+| 12 | ワシントンホテル | JP | 2026-02-13 | 2026-02-14; final 2026-09-07 | "External connection equipment" (company's final report; type undisclosed) | — | confirmed (device type undisclosed) | Some servers encrypted; restored from backup |
+| 12a | 武蔵野大学 (school corporation) | JP | 2026-06-15 | 2026-06-30; 3rd 2026-11-30 | "Vulnerability in the VPN system" + credentials obtained by phishing etc. (highly likely) | not stated | confirmed (presumed by the corporation) | Personal data of 8,242 people leaked |
+| 12b | 柴田工事調査 | JP | 2026-09-20 | 2026-09-24; 3rd 2026-11-20 | "Network equipment (VPN device)" with management screen reachable from the internet; admin rights taken, rogue account created | not stated | confirmed | Servers encrypted; data on 3,800 people possibly leaked |
+| 12c | 大崎電気工業 | JP | 2026-11-15 | 2026-11-18; 3rd 2026-11-25 | "Authentication on the VPN appliance was broken"; likely password trying on an account without MFA | not stated | confirmed | Smart meter production stopped ~10 days; data sent to cloud storage |
 | 13 | Colonial Pipeline | US | 2021-05-07 | 2021-05-08; testimony 2021-06-08 | Legacy VPN profile, single-factor auth | n/a | confirmed (password-in-leak detail UNVERIFIED) | Pipeline shut ~5 days; $4.4M ransom |
 | 14 | Boeing Distribution Inc. | US | 2023-10 | 2023-11-01; CISA 2023-11-21 | Citrix Bleed on NetScaler (session hijack bypasses MFA) | CVE-2023-4966 | confirmed (via CISA advisory) | Parts/distribution business hit; ~45 GB leaked (press) |
 | 15 | ICBC Financial Services | US | 2023-11-08 | 2023-11-09 | Citrix Bleed (researcher/Treasury, not confirmed) | CVE-2023-4966? | **UNVERIFIED** | US Treasury trades disrupted |
@@ -172,13 +175,41 @@ Sources: [精電舎電子工業 お知らせ](https://www.sedeco.co.jp/news/deta
 
 Sources: [両毛システムズ 第3報](https://www.ryomo.co.jp/news/202609_02.html), [ScanNetSecurity](https://scan.netsecurity.ne.jp/article/2026/10/15/56461.html)
 
-### 12. ワシントンホテル (Washington Hotel), 2026 — UNVERIFIED
+_訂正 2026-12-14: 第4報（2026年10月、[会社のサイト](https://www.ryomo.co.jp/news/202610_02.html)）を追加。8月19日にランサムウェア攻撃と判明、認証サーバ（AD）で管理者アカウントの認証情報を窃取。会社のページは復旧しており、メンテナンス中の注記を外した。_
 
-- Attacked: unauthorized access detected 22:00 on 2026-02-13. Disclosed 2026-02-14; final report 2026-09-07.
-- Entry vector: **UNVERIFIED.** Secondary summaries of the final report say "external connection equipment" (外部接続機器). The final report itself was not read; device type unknown.
-- After entry and impact (secondary): some servers encrypted; no clear trace of data theft; restored from backup; employee and former-employee data possibly exposed; card terminals unusable at some hotels.
+### 12. ワシントンホテル (Washington Hotel), 2026
 
-Sources: [ScanNetSecurity](https://scan.netsecurity.ne.jp/article/2026/09/25/56299.html), [セキュリティ対策Lab（二次）](https://rocket-boys.co.jp/security-measures-lab/washington-hotel-incident-final-report/)
+- Attacked: unauthorized access detected 22:00 on 2026-02-13 (first notice). Disclosed 2026-02-14; second report 02-20; final report 2026-09-07.
+- Entry vector (final report, read on the company's site 2026-12-14): "外部接続機器を経由した不正アクセスを起点としてランサムウェア感染が発生し、一部のサーバーが暗号化された". Device type not named, so `network-device-unspecified`.
+- After entry and impact: some servers encrypted; administrative files encrypted or deleted (2nd report); no clear trace of data theft; restored from backup; employee personal data on a server, those employees notified; card terminals failed at some hotels.
+
+Sources: [第1報](https://www.washingtonhotel.co.jp/corporation/news/197/), [第2報](https://www.washingtonhotel.co.jp/corporation/news/201/), [最終報](https://www.washingtonhotel.co.jp/corporation/news/229/)
+
+_訂正 2026-12-14: UNVERIFIED を解除。最終報を会社のサイトで読み、「外部接続機器」の表現を確認した。_
+
+### 12a. 学校法人武蔵野大学 (Musashino University), 2026
+
+- Confirmed 2026-06-15 (unauthorized access and ransomware). Disclosed 2026-06-30; second report 09-07 (files in shared folders leaked); third report 2026-11-30.
+- Entry vector (third report): "本法人が利用していたVPNシステムの脆弱性及び、フィッシング等により不正に取得された認証情報が悪用されたことにより、第三者による不正アクセスが行われた可能性が高い". Product and CVE not named.
+- Impact: 8,242 people (6,204 students/children, 1,546 staff, 492 business contacts); no My Number or card data; schools ran on restored backups; leaked data posted on an attacker site.
+
+Sources: [第一報](https://ef.musashino-u.ac.jp/news/20260630-8443.html), [第二報](https://ef.musashino-u.ac.jp/news/20260907-8715.html), [第三報](https://ef.musashino-u.ac.jp/news/20261130-9041.html)
+
+### 12b. 柴田工事調査 (Shibata Kouji Chousa), 2026
+
+- Ransomware run before dawn 2026-09-20; servers found stopped around noon. First report 09-24 (image), second 10-02, third 2026-11-20 (three images).
+- Entry vector (third report): "社外からの接続に使用していたネットワーク機器（VPN装置）を経由した不正アクセス". The device's management screen was reachable from the internet; the attacker took admin rights and created an unknown connection account. The fix retires the "旧ファイアウォール装置" that was the route, so the VPN device was a firewall appliance; product not named.
+- Impact: design, surveying and other work stopped; material with personal data of 3,800 people possibly leaked; no publication found as of the third report.
+
+Sources: [第一報](https://www.shibata-k.co.jp/%e3%82%b7%e3%82%b9%e3%83%86%e3%83%a0%e9%9a%9c%e5%ae%b3%e7%99%ba%e7%94%9f%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/), [第三報](https://www.shibata-k.co.jp/%e3%80%90%e7%ac%ac%e4%b8%89%e5%a0%b1%e3%80%91%e3%82%b7%e3%82%b9%e3%83%86%e3%83%a0%e9%9a%9c%e5%ae%b3%e7%99%ba%e7%94%9f%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/)
+
+### 12c. 大崎電気工業 (Osaki Electric), 2026
+
+- Estimated entry around 01:30 on 2026-11-15; encryption found 10:35 on 11-17. Reports 11-18, 11-20, 11-25, supplements 12-01 and 12-07.
+- Entry vector (second report): "社外から社内ネットワークへ接続するために設置しているVPN機器の認証が突破され". Some accounts without MFA remained; password trying is "highly likely". The VPN appliance was the only direct entrance from outside. Group company 大崎電気システムズ was accessed through the same appliance the same day (third report).
+- Impact: some virtual servers encrypted; data sent to an external cloud storage service; technical information posted on a site; smart meter production stopped, resumed 11-27; backups intact.
+
+Sources: [第一報](https://www.osaki.co.jp/ja/notice/20261118.html), [第二報](https://www.osaki.co.jp/ja/notice/20261120.html), [第三報](https://www.osaki.co.jp/ja/notice/20261125.html), [第三報 追補版②](https://www.osaki.co.jp/ja/notice/20261204.html)
 
 ## Global
 
@@ -223,4 +254,7 @@ Sources: [CISA ED 24-01](https://www.cisa.gov/news-events/directives/ed-24-01-mi
 
 - **KADOKAWA / ドワンゴ (2024).** As of the August 2024 announcement the route and method were "unknown"; the company "presumes" the root cause was employee account credentials stolen by phishing or similar. Not a VPN/edge-device statement. Do not list as a VPN case. Sources: [EnterpriseZine](https://enterprisezine.jp/news/detail/20172), [piyolog](https://piyolog.hatenadiary.jp/entry/2024/08/19/074417)
 - **メディカ出版 (2026).** Its notices describe intrusion with legitimate account credentials whose leak route could not be identified; no VPN or device is named. Sources: [@Press](https://www.atpress.ne.jp/news/581294), [日経クロステック](https://xtech.nikkei.com/atcl/nxt/column/18/00598/010900365/)
+- **八王子学園 (2026).** Its notice of 2026-09-30 describes passing the firewall and then remote desktop; no VPN appliance is named. Source: [八王子学園](https://www.hachioji.ed.jp/information/information-junr/5111/)
+- **IDCフロンティア (2026).** A vulnerability in open-source software used by a cloud portal (2026-10-27). Not an edge device. Source: [IDCフロンティア](https://www.idcf.jp/news/topics/20261027001)
+- **大阪公立大学 (2026).** A contractor's terminal and valid administrator credentials (2026-11-13). Not a VPN appliance. Source: [大阪公立大学](https://www.omu.ac.jp/news/12123)
 - **トンボ飲料 (2026).** The final report names "remote desktop software operable via the internet" (installed on a server; how it got there is still under investigation). This is remote access, but not a VPN appliance. Sources: [トンボ飲料 最終報](https://www.tombow-b.jp/4029/), [日経クロステック](https://xtech.nikkei.com/atcl/nxt/column/18/00598/010900356/)

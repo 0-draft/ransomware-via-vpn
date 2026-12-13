@@ -113,8 +113,8 @@ describe("cases.json", () => {
       expect(c?.vectorWording.en, slug).not.toMatch(/VPN/);
     }
     const n = openingCounts();
-    expect(n.vpn).toBe(9);
-    expect(n["network-device-unspecified"]).toBe(5);
+    expect(n.vpn).toBe(12);
+    expect(n["network-device-unspecified"]).toBe(6);
     expect(n.other).toBe(1);
   });
 

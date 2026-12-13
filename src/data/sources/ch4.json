@@ -239,6 +239,66 @@
     "url": "https://www.helpnetsecurity.com/2024/04/22/mitre-breached/"
   },
   {
+    "id": "case-washington-1st",
+    "publisher": {
+      "en": "Washington Hotel",
+      "ja": "ワシントンホテル"
+    },
+    "title": "ランサムウェア感染被害のお知らせ",
+    "date": "2026-02-14",
+    "url": "https://www.washingtonhotel.co.jp/corporation/news/197/"
+  },
+  {
+    "id": "case-washington-2nd",
+    "publisher": {
+      "en": "Washington Hotel",
+      "ja": "ワシントンホテル"
+    },
+    "title": "ランサムウェア感染被害のお知らせ（第2報）",
+    "date": "2026-02-20",
+    "url": "https://www.washingtonhotel.co.jp/corporation/news/201/"
+  },
+  {
+    "id": "case-washington-final",
+    "publisher": {
+      "en": "Washington Hotel",
+      "ja": "ワシントンホテル"
+    },
+    "title": "ランサムウェア感染被害に関する調査結果および対応状況のお知らせ（最終報）",
+    "date": "2026-09-07",
+    "url": "https://www.washingtonhotel.co.jp/corporation/news/229/"
+  },
+  {
+    "id": "case-musashino-1st",
+    "publisher": {
+      "en": "Musashino University",
+      "ja": "学校法人武蔵野大学"
+    },
+    "title": "不正アクセスに伴うシステム障害について",
+    "date": "2026-06-30",
+    "url": "https://ef.musashino-u.ac.jp/news/20260630-8443.html"
+  },
+  {
+    "id": "case-musashino-2nd",
+    "publisher": {
+      "en": "Musashino University",
+      "ja": "学校法人武蔵野大学"
+    },
+    "title": "不正アクセスによるシステム障害について（第二報）",
+    "date": "2026-09-07",
+    "url": "https://ef.musashino-u.ac.jp/news/20260907-8715.html"
+  },
+  {
+    "id": "case-musashino-3rd",
+    "publisher": {
+      "en": "Musashino University",
+      "ja": "学校法人武蔵野大学"
+    },
+    "title": "不正アクセスに伴うシステム障害について（第三報）",
+    "date": "2026-11-30",
+    "url": "https://ef.musashino-u.ac.jp/news/20261130-9041.html"
+  },
+  {
     "id": "case-ryomo-4th",
     "publisher": {
       "en": "Ryomo Systems",
@@ -247,5 +307,67 @@
     "title": "当社社内システムへの不正アクセスに関するお知らせ（第4報）",
     "date": "2026-10",
     "url": "https://www.ryomo.co.jp/news/202610_02.html"
+  },
+  {
+    "id": "case-shibata-1st",
+    "publisher": {
+      "en": "Shibata Kouji Chousa",
+      "ja": "柴田工事調査"
+    },
+    "title": "【第一報】サイバー攻撃によるシステム障害発生について",
+    "date": "2026-09-24",
+    "url": "https://www.shibata-k.co.jp/%e3%82%b7%e3%82%b9%e3%83%86%e3%83%a0%e9%9a%9c%e5%ae%b3%e7%99%ba%e7%94%9f%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
+    "locator": "Notice image"
+  },
+  {
+    "id": "case-shibata-3rd",
+    "publisher": {
+      "en": "Shibata Kouji Chousa",
+      "ja": "柴田工事調査"
+    },
+    "title": "【第三報】サイバー攻撃によるシステム障害に関する調査結果および再発防止策についてのご報告",
+    "date": "2026-11-20",
+    "url": "https://www.shibata-k.co.jp/%e3%80%90%e7%ac%ac%e4%b8%89%e5%a0%b1%e3%80%91%e3%82%b7%e3%82%b9%e3%83%86%e3%83%a0%e9%9a%9c%e5%ae%b3%e7%99%ba%e7%94%9f%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
+    "locator": "Report images, pp. 1–3"
+  },
+  {
+    "id": "case-osaki-1st",
+    "publisher": {
+      "en": "Osaki Electric",
+      "ja": "大崎電気工業"
+    },
+    "title": "ランサムウェアによるサイバー攻撃に伴う生産停止に関するお知らせ（第一報）",
+    "date": "2026-11-18",
+    "url": "https://www.osaki.co.jp/ja/notice/20261118.html"
+  },
+  {
+    "id": "case-osaki-2nd",
+    "publisher": {
+      "en": "Osaki Electric",
+      "ja": "大崎電気工業"
+    },
+    "title": "ランサムウェアによるサイバー攻撃に伴う生産停止に関するお知らせ（第二報）",
+    "date": "2026-11-20",
+    "url": "https://www.osaki.co.jp/ja/notice/20261120.html"
+  },
+  {
+    "id": "case-osaki-3rd",
+    "publisher": {
+      "en": "Osaki Electric",
+      "ja": "大崎電気工業"
+    },
+    "title": "ランサムウェアによるサイバー攻撃に伴う生産停止に関するお知らせ（第三報）",
+    "date": "2026-11-25",
+    "url": "https://www.osaki.co.jp/ja/notice/20261125.html"
+  },
+  {
+    "id": "case-osaki-3rd-add2",
+    "publisher": {
+      "en": "Osaki Electric",
+      "ja": "大崎電気工業"
+    },
+    "title": "ランサムウェアによるサイバー攻撃に伴う生産停止に関するお知らせ（第三報）追補版②",
+    "date": "2026-12-07",
+    "url": "https://www.osaki.co.jp/ja/notice/20261204.html"
   }
 ]

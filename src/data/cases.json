@@ -1698,6 +1698,177 @@
     "sources": ["case-anabuki-4th"]
   },
   {
+    "slug": "washington-hotel",
+    "region": "jp",
+    "org": {
+      "en": "Washington Hotel",
+      "ja": "ワシントンホテル"
+    },
+    "short": {
+      "en": "Washington Hotel",
+      "ja": "ワシントンホテル"
+    },
+    "h1": {
+      "en": "Washington Hotel ransomware attack: the way in and the timeline",
+      "ja": "ワシントンホテルのランサムウェア被害：侵入経路と経過"
+    },
+    "seoTitle": {
+      "en": "Washington Hotel ransomware: in through connection equipment",
+      "ja": "ワシントンホテルのランサムウェア被害 外部接続機器から侵入"
+    },
+    "seoDescription": {
+      "en": "Feb 13, 2026: ransomware detected on some servers. The final report traces it to access via external connection equipment. No clear trace of data theft.",
+      "ja": "2026年2月13日22時、一部サーバでランサムウェアによるとみられる不正アクセスを検知し外部ネットワークを遮断。最終報は外部接続機器を経由した不正アクセスが起点だったとしている。情報窃取の明確な痕跡は確認されていない。"
+    },
+    "country": "JP",
+    "sector": {
+      "en": "Hotels",
+      "ja": "ホテル業"
+    },
+    "kind": "ransomware",
+    "kindNote": {
+      "en": "Ransomware",
+      "ja": "ランサムウェア"
+    },
+    "attacked": {
+      "date": "2026-02-13",
+      "note": {
+        "en": "Date detected; date of entry not disclosed",
+        "ja": "検知日。侵入日は公表されていない"
+      }
+    },
+    "detected": "2026-02-13",
+    "disclosed": "2026-02-14",
+    "opening": "network-device-unspecified",
+    "openingNote": {
+      "en": "The company's final report says \"external connection equipment\" and does not name the device type.",
+      "ja": "会社の最終報の表現は「外部接続機器」で、機器の種類は明かしていない。"
+    },
+    "openingLabel": {
+      "en": "External connection equipment",
+      "ja": "外部接続機器"
+    },
+    "product": null,
+    "cve": [],
+    "vectorWording": {
+      "en": "The company's final report: forensics confirmed that \"ransomware infection arose starting from unauthorized access via external connection equipment, and some servers were encrypted.\"",
+      "ja": "会社の最終報は、フォレンジック調査の結果「外部接続機器を経由した不正アクセスを起点としてランサムウェア感染が発生し、一部のサーバーが暗号化された」としている。"
+    },
+    "vectorSource": "case-washington-final",
+    "cause": {
+      "en": "The intruder came in through external connection equipment; the company has not said what that device was.",
+      "ja": "侵入者は外部接続機器を経由して入った。それがどの機器だったかを会社は公表していない。"
+    },
+    "summary": {
+      "en": "At 22:00 on February 13, 2026, Washington Hotel detected unauthorized access, apparently by ransomware, on some servers and cut its external network. Administrative files were encrypted or deleted, and card terminals failed at some hotels. The final report of September 7 states that the infection started from unauthorized access via external connection equipment. No clear trace of data theft was found.",
+      "ja": "2026年2月13日22時、ワシントンホテルは一部サーバでランサムウェアによるとみられる不正アクセスを検知し、外部ネットワークを遮断した。管理業務のファイルが暗号化または削除され、一部ホテルではクレジットカード端末が使えなくなった。9月7日の最終報は、外部接続機器を経由した不正アクセスが感染の起点だったとしている。情報窃取を示す明確な痕跡は確認されていない。"
+    },
+    "after": {
+      "en": "Some servers were encrypted. Files used for administrative work (Excel, Word and others) were encrypted or deleted; data kept on a separate network was not affected.",
+      "ja": "一部のサーバが暗号化された。管理業務で使っていたファイル（Excel、Word など）が暗号化または削除された。分離された環境に保存されていたデータには影響がなかった。"
+    },
+    "impact": {
+      "en": "Administrative files were damaged or lost for a time and restored from backup. A server held personal data on some employees; with no clear trace of theft, the company is notifying them. Member and guest data is held by outside providers and showed no unauthorized access.",
+      "ja": "管理業務のファイルの一部が一時的に破損・消失し、バックアップから復旧した。一部従業員の個人情報がサーバ上にあり、情報窃取の明確な痕跡はないものの、会社は対象者に個別に通知している。会員と宿泊客の情報は外部事業者の環境にあり、不正アクセスは確認されていない。"
+    },
+    "impactShort": {
+      "en": "Some servers encrypted; restored from backup",
+      "ja": "一部サーバが暗号化。バックアップから復旧"
+    },
+    "analysis": [
+      {
+        "status": "stated",
+        "en": "The infection started from unauthorized access via external connection equipment.",
+        "ja": "外部接続機器を経由した不正アクセスを起点に感染した。",
+        "source": "case-washington-final"
+      },
+      {
+        "status": "stated",
+        "en": "No clear trace of data theft was found.",
+        "ja": "情報窃取を示す明確な痕跡は確認されていない。",
+        "source": "case-washington-final"
+      },
+      {
+        "status": "unknown",
+        "en": "What kind of device the external connection equipment was, and how it was passed.",
+        "ja": "外部接続機器が何の機器だったか、どう通過されたか。",
+        "source": "case-washington-final"
+      }
+    ],
+    "conclusion": {
+      "en": "The company's final report states that ransomware infection started from unauthorized access via external connection equipment and encrypted some servers, with no clear trace of data theft.",
+      "ja": "会社の最終報は、外部接続機器を経由した不正アクセスを起点にランサムウェアに感染し、一部のサーバが暗号化されたとしている。情報窃取の明確な痕跡は確認されていない。"
+    },
+    "recommendations": {
+      "by": {
+        "en": "Company (measures under way)",
+        "ja": "会社（順次実施している対策）"
+      },
+      "items": [
+        {
+          "en": "Watch devices and servers more closely, including with EDR.",
+          "ja": "EDR の導入などで端末とサーバの監視を強める。"
+        },
+        {
+          "en": "Tighten authentication and access management.",
+          "ja": "認証とアクセス管理を強化する。"
+        },
+        {
+          "en": "Harden the network and system base.",
+          "ja": "ネットワークとシステム基盤のセキュリティを強化する。"
+        },
+        {
+          "en": "Strengthen backup operation and recovery.",
+          "ja": "バックアップの運用と復旧体制を強化する。"
+        }
+      ],
+      "sources": ["case-washington-final"]
+    },
+    "events": [
+      {
+        "date": "2026-02-13 22:00",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Detects unauthorized access, apparently by ransomware, on some servers; cuts the external network.",
+        "event_ja": "一部サーバでランサムウェアによるものと思われる不正アクセスを検知。直ちに外部ネットワークを遮断。",
+        "source": "case-washington-1st"
+      },
+      {
+        "date": "2026-02-14",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Response headquarters set up; police and outside experts consulted. Incident made public.",
+        "event_ja": "社内に対策本部を設置し、警察と外部専門家に相談。本件を公表。",
+        "source": "case-washington-1st"
+      },
+      {
+        "date": "2026-02-20",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Second report: administrative files encrypted or deleted; all hotels operating.",
+        "event_ja": "第2報。管理業務のファイルが暗号化または削除されたと公表。全ホテルが通常営業。",
+        "source": "case-washington-2nd"
+      },
+      {
+        "date": "2026-09-07",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Final report names external connection equipment as the starting point.",
+        "event_ja": "最終報で外部接続機器を経由した不正アクセスを起点と公表。",
+        "source": "case-washington-final"
+      }
+    ],
+    "sources": ["case-washington-1st", "case-washington-2nd", "case-washington-final"]
+  },
+  {
     "slug": "ycc",
     "region": "jp",
     "org": {
@@ -2040,6 +2211,173 @@
     "sources": ["case-sedeco-2026-07-21"]
   },
   {
+    "slug": "musashino-university",
+    "region": "jp",
+    "org": {
+      "en": "Musashino University (school corporation)",
+      "ja": "学校法人武蔵野大学"
+    },
+    "short": {
+      "en": "Musashino University",
+      "ja": "武蔵野大学"
+    },
+    "h1": {
+      "en": "Musashino University ransomware attack: the way in and the timeline",
+      "ja": "武蔵野大学のランサムウェア被害：侵入経路と経過"
+    },
+    "seoTitle": {
+      "en": "Musashino University ransomware: VPN flaw and stolen logins",
+      "ja": "武蔵野大学のランサムウェア被害 VPN の脆弱性と認証情報の悪用"
+    },
+    "seoDescription": {
+      "en": "Jun 15, 2026: ransomware confirmed. The third report says a VPN system flaw and phished credentials were most likely used; data on 8,242 people leaked.",
+      "ja": "2026年6月15日に不正アクセスとランサムウェア感染を確認。第三報は、VPN システムの脆弱性とフィッシング等で取られた認証情報が悪用された可能性が高いとし、8,242人分の個人情報の流出を公表した。"
+    },
+    "country": "JP",
+    "sector": {
+      "en": "Education",
+      "ja": "教育"
+    },
+    "kind": "ransomware",
+    "kindNote": {
+      "en": "Ransomware",
+      "ja": "ランサムウェア"
+    },
+    "attacked": {
+      "date": "2026-06-15",
+      "note": {
+        "en": "Date confirmed; date of entry not disclosed",
+        "ja": "確認日。侵入日は公表されていない"
+      }
+    },
+    "detected": "2026-06-15",
+    "disclosed": "2026-06-30",
+    "opening": "vpn",
+    "product": null,
+    "cve": [],
+    "vectorWording": {
+      "en": "The corporation's third report: unauthorized access by a third party was highly likely carried out by misusing \"a vulnerability in the VPN system the corporation used, and authentication credentials obtained illegitimately through phishing or other means.\"",
+      "ja": "法人の第三報は「本法人が利用していたVPNシステムの脆弱性及び、フィッシング等により不正に取得された認証情報が悪用されたことにより、第三者による不正アクセスが行われた可能性が高い」としている。"
+    },
+    "vectorSource": "case-musashino-3rd",
+    "cause": {
+      "en": "A vulnerability in the VPN system and credentials taken by phishing or similar means were most likely used to get in.",
+      "ja": "VPN システムの脆弱性と、フィッシング等で取られた認証情報が悪用された可能性が高い。"
+    },
+    "summary": {
+      "en": "On June 15, 2026, Musashino University's school corporation confirmed unauthorized access to its servers and a ransomware infection. It restored from backup, and its schools kept running. Forensics later found files taken from shared folders. The third report of November 30 puts the leak at 8,242 people and states that a vulnerability in the VPN system and credentials obtained by phishing or similar means were most likely used.",
+      "ja": "2026年6月15日、学校法人武蔵野大学は管理するサーバへの不正アクセスとランサムウェア感染を確認した。バックアップから復旧し、各学校の運営は続いた。その後のフォレンジック調査で共有フォルダのファイルの流出が分かった。11月30日の第三報は流出を8,242人分とし、VPN システムの脆弱性とフィッシング等で取られた認証情報が悪用された可能性が高いとしている。"
+    },
+    "after": {
+      "en": "Files saved in shared folders were taken, some containing personal data. The leaked data was posted on a site used by attackers.",
+      "ja": "共有フォルダに保存されていた複数のファイルが流出し、一部に個人情報が含まれていた。流出したデータは攻撃者が使うサイトに掲載された。"
+    },
+    "impact": {
+      "en": "Personal data of 8,242 people leaked: 6,204 students and children, 1,546 staff and 492 business contacts (names, addresses, contact details, student and staff numbers, grades, and account and employment data). No My Number or card data. Schools ran normally on restored backups.",
+      "ja": "8,242人分の個人情報が流出した（学生・生徒・園児6,204人、教職員1,546人、取引先等492人。氏名、住所、連絡先、学籍番号・教職員番号、成績・評価、口座・勤務に関する情報など）。マイナンバーとクレジットカード情報の流出は確認されていない。各学校はバックアップの復旧で支障なく運営された。"
+    },
+    "impactShort": {
+      "en": "Personal data of 8,242 people leaked",
+      "ja": "8,242人分の個人情報が流出"
+    },
+    "analysis": [
+      {
+        "status": "presumed",
+        "en": "A vulnerability in the VPN system and credentials obtained by phishing or similar means were used to get in.",
+        "ja": "VPN システムの脆弱性と、フィッシング等で不正に取得された認証情報が悪用されて侵入された。",
+        "source": "case-musashino-3rd"
+      },
+      {
+        "status": "stated",
+        "en": "Files saved in shared folders were taken.",
+        "ja": "共有フォルダに保存されていたファイルが流出した。",
+        "source": "case-musashino-2nd"
+      },
+      {
+        "status": "unknown",
+        "en": "Which VPN product and vulnerability, and when the intruder first got in.",
+        "ja": "どの VPN 製品のどの脆弱性か、侵入者が最初に入った時期。",
+        "source": "case-musashino-3rd"
+      }
+    ],
+    "conclusion": {
+      "en": "The corporation's third report states that a vulnerability in the VPN system and illegitimately obtained credentials were most likely used to get in, and that personal data of 8,242 people leaked.",
+      "ja": "法人の第三報は、VPN システムの脆弱性と不正に取得された認証情報が悪用された可能性が高いとし、8,242人分の個人情報が流出したとしている。"
+    },
+    "recommendations": {
+      "by": {
+        "en": "Corporation (measures)",
+        "ja": "法人（再発防止策）"
+      },
+      "items": [
+        {
+          "en": "Review the use of the VPN system.",
+          "ja": "VPN システムの利用を見直す。"
+        },
+        {
+          "en": "Change all staff and student passwords and tighten authentication and permissions.",
+          "ja": "全教職員と学生のパスワードを変更し、認証と権限の管理を強める。"
+        },
+        {
+          "en": "Introduce multi-factor authentication.",
+          "ja": "多要素認証を導入する。"
+        },
+        {
+          "en": "Separate the campus network and restrict connections.",
+          "ja": "学内ネットワークの分離と接続制限を強める。"
+        },
+        {
+          "en": "Introduce EDR for early detection.",
+          "ja": "EDR を導入して早期に検知する。"
+        }
+      ],
+      "sources": ["case-musashino-3rd"]
+    },
+    "events": [
+      {
+        "date": "2026-06-15",
+        "actor": {
+          "en": "Corporation",
+          "ja": "法人"
+        },
+        "event_en": "Unauthorized access to its servers and a ransomware infection confirmed.",
+        "event_ja": "管理するサーバへの不正アクセスとランサムウェア感染を確認。",
+        "source": "case-musashino-1st"
+      },
+      {
+        "date": "2026-06-30",
+        "actor": {
+          "en": "Corporation",
+          "ja": "法人"
+        },
+        "event_en": "First notice: restored from backup; no data leak found at that point.",
+        "event_ja": "初回の公表。バックアップを復旧済みで、この時点でデータ流出は確認されていないとした。",
+        "source": "case-musashino-1st"
+      },
+      {
+        "date": "2026-09-07",
+        "actor": {
+          "en": "Corporation",
+          "ja": "法人"
+        },
+        "event_en": "Second report: files in shared folders leaked, some with personal data.",
+        "event_ja": "第二報。共有フォルダ内の複数のファイルの流出と、一部に個人情報が含まれることを公表。",
+        "source": "case-musashino-2nd"
+      },
+      {
+        "date": "2026-11-30",
+        "actor": {
+          "en": "Corporation",
+          "ja": "法人"
+        },
+        "event_en": "Third report: 8,242 people affected; the VPN system's vulnerability and phished credentials named as the likely way in.",
+        "event_ja": "第三報。流出を8,242人分とし、VPN システムの脆弱性と不正に取得された認証情報の悪用を原因の可能性が高いと公表。",
+        "source": "case-musashino-3rd"
+      }
+    ],
+    "sources": ["case-musashino-1st", "case-musashino-2nd", "case-musashino-3rd"]
+  },
+  {
     "slug": "ryomo-systems",
     "region": "jp",
     "org": {
@@ -2219,6 +2557,407 @@
       }
     ],
     "sources": ["case-ryomo-3rd", "case-ryomo-4th", "case-ryomo-scan"]
+  },
+  {
+    "slug": "shibata-kouji-chousa",
+    "region": "jp",
+    "org": {
+      "en": "Shibata Kouji Chousa",
+      "ja": "柴田工事調査"
+    },
+    "short": {
+      "en": "Shibata Kouji Chousa",
+      "ja": "柴田工事調査"
+    },
+    "h1": {
+      "en": "Shibata Kouji Chousa ransomware attack: the way in and the timeline",
+      "ja": "柴田工事調査のランサムウェア被害：侵入経路と経過"
+    },
+    "seoTitle": {
+      "en": "Shibata Kouji Chousa ransomware: VPN admin screen online",
+      "ja": "柴田工事調査のランサムウェア被害 VPN 装置の管理画面から侵入"
+    },
+    "seoDescription": {
+      "en": "Sep 20, 2026: ransomware hit internal servers. The VPN device's admin screen was open to the internet; the attacker took admin rights and made an account.",
+      "ja": "2026年9月20日未明、社内サーバでランサムウェアが実行された。VPN 装置の管理画面がインターネットから接続できる状態にあり、攻撃者は管理者権限を取得して接続用アカウントを作り、侵入した。"
+    },
+    "country": "JP",
+    "sector": {
+      "en": "Civil engineering consulting and surveying",
+      "ja": "建設コンサルタント（土木設計・測量）"
+    },
+    "kind": "ransomware",
+    "kindNote": {
+      "en": "Ransomware",
+      "ja": "ランサムウェア"
+    },
+    "attacked": {
+      "date": "2026-09-20",
+      "note": {
+        "en": "Ransomware run before dawn; date of entry not disclosed",
+        "ja": "ランサムウェアの実行日（未明）。侵入日は公表されていない"
+      }
+    },
+    "detected": "2026-09-20",
+    "disclosed": "2026-09-24",
+    "opening": "vpn",
+    "product": null,
+    "cve": [],
+    "vectorWording": {
+      "en": "The company's third report: the attack was \"unauthorized access via network equipment (VPN device) used for connections from outside the company.\" The device's management screen could be reached from the internet; the attacker used this to gain administrator rights, created a connection account the company did not know about, and entered the internal network.",
+      "ja": "会社の第三報は「社外からの接続に使用していたネットワーク機器（VPN装置）を経由した不正アクセスによるもの」とし、当該装置は「インターネット側から機器の管理画面に接続できる状態にあり、攻撃者はこの状態を悪用して管理者権限を取得し、当社が把握していない接続用アカウントを不正に作成したうえで、社内ネットワークへ侵入した」としている。"
+    },
+    "vectorSource": "case-shibata-3rd",
+    "cause": {
+      "en": "The VPN device's management screen was reachable from the internet; the attacker took administrator rights there and created its own connection account.",
+      "ja": "VPN 装置の管理画面がインターネットから接続できる状態にあり、攻撃者はそこで管理者権限を取得し、自分の接続用アカウントを作った。"
+    },
+    "summary": {
+      "en": "Before dawn on September 20, 2026, ransomware was run on Shibata Kouji Chousa's internal servers. Around noon the company found several servers stopped and data encrypted, and cut its network. The third report of November 20 states that the intruder came in through the VPN device used for outside connections: its management screen was reachable from the internet, and the attacker used it to gain administrator rights and create a connection account. Material containing personal data of 3,800 people may have leaked.",
+      "ja": "2026年9月20日未明、柴田工事調査の社内サーバでランサムウェアが実行された。正午ごろ、会社は複数のサーバの停止とデータの暗号化を確認し、ネットワークを遮断した。11月20日の第三報は、侵入者が社外接続用の VPN 装置から入ったとしている。装置の管理画面がインターネットから接続できる状態にあり、攻撃者はそこで管理者権限を取得して接続用アカウントを作った。3,800人分の個人情報を含む資料が漏洩したおそれがある。"
+    },
+    "after": {
+      "en": "The attacker connected to internal servers as an administrator and set up and ran ransomware before dawn on September 20.",
+      "ja": "攻撃者は社内のサーバに管理者として接続し、9月20日未明にランサムウェアを設置・実行した。"
+    },
+    "impact": {
+      "en": "Civil engineering design, surveying, compensation consulting, geological survey, sales and general affairs work stopped. Material containing personal data of 3,800 people may have leaked; no publication or misuse had been found as of the third report.",
+      "ja": "土木設計、測量、補償コンサルタント、地質調査、営業、総務の業務が止まった。3,800人分の個人情報を含む資料が漏洩したおそれがある。第三報の時点で情報の公開や悪用は確認されていない。"
+    },
+    "impactShort": {
+      "en": "Servers encrypted; data on 3,800 people at risk",
+      "ja": "サーバが暗号化。3,800人分の個人情報が漏洩したおそれ"
+    },
+    "analysis": [
+      {
+        "status": "stated",
+        "en": "Entry was through the VPN device, whose management screen was reachable from the internet; the attacker took administrator rights and created a connection account.",
+        "ja": "管理画面がインターネットから接続できる状態の VPN 装置から侵入され、管理者権限の取得と接続用アカウントの作成が行われた。",
+        "source": "case-shibata-3rd"
+      },
+      {
+        "status": "stated",
+        "en": "Ransomware was set up and run on internal servers before dawn on September 20.",
+        "ja": "9月20日未明に社内サーバでランサムウェアが設置・実行された。",
+        "source": "case-shibata-3rd"
+      },
+      {
+        "status": "unknown",
+        "en": "The device's product, how administrator rights were taken on the management screen, and when the intruder first got in.",
+        "ja": "装置の製品名、管理画面で管理者権限がどう取られたか、侵入者が最初に入った時期。",
+        "source": "case-shibata-3rd"
+      }
+    ],
+    "conclusion": {
+      "en": "The company's third report states that the attacker gained administrator rights through the VPN device's internet-facing management screen, created a connection account, entered the internal network and ran ransomware on September 20.",
+      "ja": "会社の第三報は、攻撃者がインターネットから接続できた VPN 装置の管理画面で管理者権限を取得し、接続用アカウントを作って社内ネットワークに入り、9月20日にランサムウェアを実行したとしている。"
+    },
+    "recommendations": {
+      "by": {
+        "en": "Company (measures taken)",
+        "ja": "会社（実施した対策）"
+      },
+      "items": [
+        {
+          "en": "Retire the old firewall appliance that was the way in and replace the network equipment.",
+          "ja": "侵入経路となった旧ファイアウォール装置を廃止し、新しい機器へ全面的に入れ替える。"
+        },
+        {
+          "en": "Block access to the new devices' management screens from the internet; restrict source addresses and require multi-factor authentication.",
+          "ja": "新しい機器では管理画面へインターネット側から接続できないようにし、接続元の制限と多要素認証を設定する。"
+        },
+        {
+          "en": "Drop the VPN linking head office and branches so one compromised site cannot reach the others.",
+          "ja": "本社と各拠点をつないでいた VPN を廃止し、一拠点の被害が他へ及ばない構成にする。"
+        },
+        {
+          "en": "Install EDR on all servers and PCs with round-the-clock outside monitoring.",
+          "ja": "全てのサーバと PC に EDR を入れ、外部の専門会社が常時監視する。"
+        }
+      ],
+      "sources": ["case-shibata-3rd"]
+    },
+    "events": [
+      {
+        "date": "2026-09-20",
+        "actor": {
+          "en": "Intruder",
+          "ja": "侵入者"
+        },
+        "event_en": "Before dawn: connects to internal servers as an administrator and sets up and runs ransomware.",
+        "event_ja": "未明、社内のサーバに管理者として接続し、ランサムウェアを設置・実行。",
+        "source": "case-shibata-3rd"
+      },
+      {
+        "date": "2026-09-20 12:00",
+        "approx": true,
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Several servers found stopped and data encrypted; network cut and all systems stopped.",
+        "event_ja": "複数のサーバの停止とデータの暗号化を確認。ネットワークを遮断し、全システムを緊急停止。",
+        "source": "case-shibata-1st"
+      },
+      {
+        "date": "2026-09-24",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "First report.",
+        "event_ja": "第一報を公表。",
+        "source": "case-shibata-1st"
+      },
+      {
+        "date": "2026-09-25",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Outside forensic analysis of server media and network device logs begins (to October 8).",
+        "event_ja": "外部のフォレンジック専門機関がサーバの記録媒体とネットワーク機器の通信記録の解析を開始（10月8日まで）。",
+        "source": "case-shibata-3rd"
+      },
+      {
+        "date": "2026-11-20",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Third report names the VPN device and its internet-facing management screen as the way in.",
+        "event_ja": "第三報で、管理画面がインターネットから接続できる状態だった VPN 装置からの侵入を公表。",
+        "source": "case-shibata-3rd"
+      }
+    ],
+    "sources": ["case-shibata-1st", "case-shibata-3rd"]
+  },
+  {
+    "slug": "osaki-electric",
+    "region": "jp",
+    "org": {
+      "en": "Osaki Electric",
+      "ja": "大崎電気工業"
+    },
+    "short": {
+      "en": "Osaki Electric",
+      "ja": "大崎電気工業"
+    },
+    "h1": {
+      "en": "Osaki Electric ransomware attack: the way in and the timeline",
+      "ja": "大崎電気工業のランサムウェア被害：侵入経路と経過"
+    },
+    "seoTitle": {
+      "en": "Osaki Electric ransomware: VPN authentication broken",
+      "ja": "大崎電気工業のランサムウェア被害 VPN 機器の認証を突破され侵入"
+    },
+    "seoDescription": {
+      "en": "Nov 15, 2026: VPN authentication broken, likely by password guessing on an account without MFA. Servers encrypted Nov 17; smart meter output stopped.",
+      "ja": "2026年11月15日、VPN 機器の認証が突破され社内ネットワークに侵入された。多要素認証が未適用のアカウントへのパスワード試行が推察されている。17日に暗号化を確認し、スマートメーター等の生産を停止した。"
+    },
+    "country": "JP",
+    "sector": {
+      "en": "Manufacturing, smart meters",
+      "ja": "製造業（スマートメーター等）"
+    },
+    "kind": "ransomware",
+    "kindNote": {
+      "en": "Ransomware",
+      "ja": "ランサムウェア"
+    },
+    "attacked": {
+      "date": "2026-11-15",
+      "note": {
+        "en": "Estimated entry, around 01:30; encryption found on 2026-11-17",
+        "ja": "推定侵入日（1時30分ごろ）。暗号化の確認は2026年11月17日"
+      }
+    },
+    "detected": "2026-11-17",
+    "disclosed": "2026-11-18",
+    "opening": "vpn",
+    "product": null,
+    "cve": [],
+    "vectorWording": {
+      "en": "The company's second report: \"authentication on the VPN appliance installed for connecting to the internal network from outside was broken, and the intruder entered the internal network from there.\" It adds that some accounts without multi-factor authentication remained and that authentication was most likely broken by trying passwords.",
+      "ja": "会社の第二報は「社外から社内ネットワークへ接続するために設置しているVPN機器の認証が突破され、そこから社内ネットワークに侵入された」とし、「多要素認証が未適用のアカウントが一部残存しており、パスワードを試行されて認証を突破された可能性が高い」と推察している。"
+    },
+    "vectorSource": "case-osaki-2nd",
+    "cause": {
+      "en": "Authentication on the VPN appliance was broken, most likely by trying passwords against an account left without multi-factor authentication.",
+      "ja": "VPN 機器の認証が突破された。多要素認証が未適用のまま残っていたアカウントに、パスワードを試行された可能性が高い。"
+    },
+    "summary": {
+      "en": "Around 01:30 on November 15, 2026, an intruder broke authentication on Osaki Electric's VPN appliance and entered the internal network. On the morning of November 17 the company found data on its servers encrypted, cut its external connections and stopped its production systems; smart meter production and shipping halted. The VPN appliance was the only entrance from outside into the internal network. Data was sent from internal systems to an outside cloud storage service. Production resumed in stages from November 27.",
+      "ja": "2026年11月15日1時30分ごろ、侵入者は大崎電気工業の VPN 機器の認証を突破して社内ネットワークに入った。17日午前、会社はサーバ内のデータの暗号化を確認し、外部との接続を遮断して生産関連システムを止めた。スマートメーター等の生産と出荷が止まった。外部から社内ネットワークへ直接接続できる入口は、この VPN 機器の1か所だけだった。社内システムから外部のクラウドストレージへデータが送信されていた。生産は11月27日から段階的に再開した。"
+    },
+    "after": {
+      "en": "Some virtual servers were encrypted. Data was sent from internal systems to an outside cloud storage service, and technical information that appeared to come from the company's systems was posted on a website. Group company Osaki Electric Systems was accessed through the same VPN appliance on the same day.",
+      "ja": "一部の仮想サーバが暗号化された。社内システムから外部のクラウド型ストレージサービスへデータが送信され、会社のシステムにあったとみられる技術情報がインターネット上のサイトに掲載された。グループ会社の大崎電気システムズも、同じ日に同じ VPN 機器を経由した不正アクセスを受けていた。"
+    },
+    "impact": {
+      "en": "Smart meter production and shipping stopped at the Saitama works and two production subsidiaries. Production resumed in stages from November 27, shipping of ordered products from December 1 and new orders from December 4. The backups were intact. What data was sent out is still under investigation.",
+      "ja": "埼玉事業所と生産子会社2社でスマートメーター等の生産と出荷が止まった。生産は11月27日、受注済み製品の出荷は12月1日、新規受注は12月4日から再開した。バックアップは無事だった。外部に送信された情報の内容と範囲は調査中である。"
+    },
+    "impactShort": {
+      "en": "Production stopped; data sent out",
+      "ja": "生産停止。データが外部へ送信"
+    },
+    "analysis": [
+      {
+        "status": "stated",
+        "en": "Authentication on the VPN appliance was broken, and the intruder entered the internal network from there.",
+        "ja": "VPN 機器の認証が突破され、そこから社内ネットワークに侵入された。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "status": "presumed",
+        "en": "Passwords were tried against an account that had no multi-factor authentication.",
+        "ja": "多要素認証が未適用のアカウントにパスワードを試行され、認証を突破された。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "status": "stated",
+        "en": "The VPN appliance was the only direct entrance from outside into the internal network.",
+        "ja": "外部から社内ネットワークへ直接接続できる入口は、侵入を受けた VPN 機器の1か所だけだった。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "status": "unknown",
+        "en": "How the account came to exist, and whether its password had leaked beforehand.",
+        "ja": "当該アカウントが作られた経緯と、パスワードが事前に漏洩していたかどうか。",
+        "source": "case-osaki-2nd"
+      }
+    ],
+    "conclusion": {
+      "en": "The company states that the intruder broke authentication on its only internet-facing entrance, the VPN appliance, most likely by trying passwords against an account without multi-factor authentication, and encrypted some virtual servers two days later.",
+      "ja": "会社は、外部からの唯一の入口だった VPN 機器の認証が、多要素認証が未適用のアカウントへのパスワード試行で突破された可能性が高く、2日後に一部の仮想サーバが暗号化されたとしている。"
+    },
+    "recommendations": {
+      "by": {
+        "en": "Company (measures taken)",
+        "ja": "会社（実施した対応）"
+      },
+      "items": [
+        {
+          "en": "Keep the breached appliance, and servers that may have relayed the access, switched off.",
+          "ja": "侵入を受けた機器と、不正アクセスの中継に使われた可能性のあるサーバを停止したままにする。"
+        },
+        {
+          "en": "Resume outside connections only after checking the connection method and authentication.",
+          "ja": "外部からの接続は、接続方式と認証対策の安全性を確認してから再開する。"
+        },
+        {
+          "en": "Reset passwords and check where multi-factor authentication is applied.",
+          "ja": "パスワードを再設定し、多要素認証の適用状況を確認する。"
+        }
+      ],
+      "sources": ["case-osaki-3rd"]
+    },
+    "events": [
+      {
+        "date": "2026-11-15 01:30",
+        "approx": true,
+        "actor": {
+          "en": "Intruder",
+          "ja": "侵入者"
+        },
+        "event_en": "Unauthorized access through the VPN appliance begins (estimated).",
+        "event_ja": "VPN 機器経由での不正アクセスが開始されたものと推定。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "date": "2026-11-15",
+        "actor": {
+          "en": "Intruder",
+          "ja": "侵入者"
+        },
+        "event_en": "Group company Osaki Electric Systems is accessed through the same VPN appliance.",
+        "event_ja": "グループ会社の大崎電気システムズが、同じ VPN 機器を経由した不正アクセスを受ける。",
+        "source": "case-osaki-3rd"
+      },
+      {
+        "date": "2026-11-17 10:35",
+        "approx": true,
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Finds data on its servers encrypted.",
+        "event_ja": "サーバー内のデータが暗号化されていることを確認。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "date": "2026-11-17",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "From noon, cuts external connections including the VPN appliance and stops production systems.",
+        "event_ja": "正午以降、侵入経路（VPN 機器）を含めて外部ネットワークとの接続を遮断。生産関連システムを停止。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "date": "2026-11-18",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "First report.",
+        "event_ja": "第一報を公表。",
+        "source": "case-osaki-1st"
+      },
+      {
+        "date": "2026-11-19",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Learns that information appearing to be its own is posted on a website, apparently by the attacker.",
+        "event_ja": "攻撃者によるものとみられるサイトへの情報掲載を認知。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "date": "2026-11-20",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Second report names the VPN appliance as the way in.",
+        "event_ja": "第二報で VPN 機器からの侵入を公表。",
+        "source": "case-osaki-2nd"
+      },
+      {
+        "date": "2026-11-25",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Third report: data sent to an outside cloud storage service; the group company was also accessed.",
+        "event_ja": "第三報。外部のクラウド型ストレージサービスへのデータ送信と、グループ会社への不正アクセスを公表。",
+        "source": "case-osaki-3rd"
+      },
+      {
+        "date": "2026-11-27",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "Production resumes in stages.",
+        "event_ja": "段階的に生産を再開。",
+        "source": "case-osaki-3rd-add2"
+      },
+      {
+        "date": "2026-12-04",
+        "actor": {
+          "en": "Company",
+          "ja": "会社"
+        },
+        "event_en": "New orders resume.",
+        "event_ja": "新規受注を再開。",
+        "source": "case-osaki-3rd-add2"
+      }
+    ],
+    "sources": ["case-osaki-1st", "case-osaki-2nd", "case-osaki-3rd", "case-osaki-3rd-add2"]
   },
   {
     "slug": "colonial-pipeline",

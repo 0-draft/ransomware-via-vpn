@@ -12,6 +12,23 @@ export interface Revision {
 
 export const REVISIONS: Revision[] = [
   {
+    rev: 9,
+    date: "2026-12-14",
+    change: {
+      en: "Four Japanese cases added from the organizations' own reports: Washington Hotel (external connection equipment, type not disclosed), Musashino University, Shibata Kouji Chousa and Osaki Electric (all three name the VPN). Ryomo Systems now cites its fourth report, which adds the theft of administrator credentials from the Active Directory server. Cases after the new entries are renumbered.",
+      ja: "組織自身の発表に基づき国内の4事例を追加した。ワシントンホテル（外部接続機器、種類は非公表）、武蔵野大学、柴田工事調査、大崎電気工業（3件とも VPN と明記）。両毛システムズは第4報を出典とし、認証サーバ（AD）での管理者の認証情報の窃取を加えた。追加した事例より後の事例は番号を繰り下げた。",
+    },
+    pages: [
+      "/cases/",
+      "/cases/washington-hotel/",
+      "/cases/musashino-university/",
+      "/cases/ryomo-systems/",
+      "/cases/shibata-kouji-chousa/",
+      "/cases/osaki-electric/",
+      "/sources/",
+    ],
+  },
+  {
     rev: 8,
     date: "2026-12-11",
     change: {
