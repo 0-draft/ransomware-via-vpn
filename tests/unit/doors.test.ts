@@ -21,7 +21,7 @@ import raw from "../../src/data/doors.json";
 describe("door schedule data", () => {
   it("parses against the schema", () => {
     expect(() => DoorsSchema.parse(raw)).not.toThrow();
-    expect(VULNS.length).toBe(31);
+    expect(VULNS.length).toBe(32);
   });
 
   it("rejects a malformed CVE id and a non-https source", () => {
@@ -152,7 +152,7 @@ describe("door schedule helpers", () => {
 describe("schedule stats", () => {
   it("matches the counts the chapter text relies on", () => {
     const s = scheduleStats();
-    expect(s).toMatchObject({ total: 31, preauth: 29, zeroDay: 19, sameDayKev: 11, patchNotEnough: 17 });
-    expect(s.byPart.intercom).toBe(19);
+    expect(s).toMatchObject({ total: 32, preauth: 30, zeroDay: 19, sameDayKev: 12, patchNotEnough: 17 });
+    expect(s.byPart.intercom).toBe(20);
   });
 });

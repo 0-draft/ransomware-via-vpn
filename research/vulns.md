@@ -45,6 +45,7 @@ Research notes for the "VPN is the door" explainer. Compiled 2026-10-25. Every r
 | CVE-2026-8452 | - | Citrix NetScaler ADC / Gateway (Gateway or AAA vserver, SAML) | UNVERIFIED | Heap memory overflow in SAML processing | yes | Vendor rates it DoS; public research shows unauthenticated RCE and attackers dropping web shells | 2026-06-30 | 2026-08 (n-day, after watchTowr research 2026-08-14; exact date UNVERIFIED) | 2026-08-26 | Unknown |
 | CVE-2026-15409 | - | SonicWall SMA 1000 (Work Place interface) | 10.0 | Server-side request forgery (chained with CVE-2026-15410 code injection) | yes | Unauthenticated access to internal-only services; with CVE-2026-15410, root code execution | 2026-07-14 | before 2026-07-14 (zero-day, Rapid7 MDR) | 2026-07-14 | Known |
 | CVE-2026-104935 | - | Ivanti Ivanti Connect Secure 22.8 / 25.1 | 8.6 | Authentication bypass by spoofing plus RCE (third privilege-escalation bug in the chain still unpatched) | yes | Unauthenticated root-level code execution on a fully patched appliance (when chained) | 2026-10-13 | 2026-10-03 (zero-day, Volexity) | 2026-10-13 | Unknown |
+| CVE-2026-131524 | - | Cisco Secure Firewall ASA / FTD VPN web server | 10.0 | Heap-based buffer overflow | yes | Remote code execution as root without logging in | 2026-12-16 | 2026-11 or earlier (Cisco became aware in November; fix shipped in the September 2026 hardening releases) | 2026-12-16 | Unknown |
 
 ## Per-product notes
 
@@ -90,6 +91,7 @@ Research notes for the "VPN is the door" explainer. Compiled 2026-10-25. Every r
 - **Credentials as the attack surface.** CVE-2023-20269 does not bypass auth. It lets attackers brute-force VPN credentials, and Akira targeted Cisco VPNs without MFA ([Cisco PSIRT blog](https://blogs.cisco.com/security/akira-ransomware-targeting-vpns-without-multi-factor-authentication)).
 - **ArcaneDoor.** The 2024 wave used CVE-2024-20353 and CVE-2024-20359 (KEV 2024-04-24). The 2025 wave used CVE-2025-20362 + CVE-2025-20333 and led to CISA ED 25-03. The actor modified ASA ROM "to persist through reboot and system upgrade" ([CISA ED 25-03](https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices)). NCSC UK named the bootkit RayInitiator and the loader LINE VIPER ([NCSC](https://www.ncsc.gov.uk/news/persistent-malicious-targeting-cisco-devices)).
 - **2026.** CVE-2026-20349 is a pre-auth RA SSL VPN crash (DoS only), exploited and added to KEV 2026-08-11 (secondary: [The Hacker News](https://thehackernews.com/2026/08/cisco-asa-and-ftd-flaw-exploited-in.html)). It is not tabled because it is not an entry vector.
+- **CVE-2026-131524 (added 2026-12-24).** An unauthenticated heap overflow in the VPN web server (SSL VPN, or IKEv2 remote access with client services) that runs code as root. CVSS 10.0 (Cisco). Cisco PSIRT learned of exploitation in November 2026 and disclosed the bug on 2026-12-16; it does not say when the attacks began ([cisco-sa-asaftd-vpn-rce-r4rHZ4QV](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV)). The fix was already in the first fixed releases of the September 2026 hardening advisory, which does not name the CVE ([cisco-sa-hardening-asaftdfmc-uvpPROhN](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN)). Because a fix existed before the known exploitation, the row is not counted as a zero-day, as with CVE-2025-22457. Neither Cisco nor KEV says a compromise survives the upgrade; KEV does ask federal agencies for forensic triage.
 
 ### Check Point Quantum Security Gateway
 
@@ -142,7 +144,7 @@ Research notes for the "VPN is the door" explainer. Compiled 2026-10-25. Every r
 
 - **Negative gap (zero-day, exploited before disclosure).** CVE-2024-3400 (2024-03-26 vs 2024-04-12), CVE-2023-4966 (late Aug vs 2023-10-10), CVE-2024-24919 (2024-04-07 vs 2024-05-28), CVE-2025-0282 (mid-Dec 2024 vs 2025-01-08), CVE-2025-6543 (early May vs 2025-06-25), CVE-2026-50751 (2026-05-07 vs 2026-06-08), CVE-2026-104935 (2026-10-03 vs 2026-10-13). Sources are in the table rows.
 - **Days.** CVE-2026-3055 was exploited 4 days after disclosure ([watchTowr](https://watchtowr.com/resources/rapid-reaction-to-cve-2026-3055/)). CVE-2026-0257 took 4 days (secondary). CVE-2024-53704 was hit shortly after the 2025-02-10 PoC ([Arctic Wolf](https://arcticwolf.com/resources/blog/cve-2024-53704/)). For CVE-2019-11510, mass scanning began the day after a public exploit (secondary, [Radiflow on Bad Packets](https://www.radiflow.com/blog/1913/)).
-- **Same-day KEV.** CISA added CVE-2023-46805/CVE-2024-21887, CVE-2024-3400, CVE-2025-0282, CVE-2025-7775, CVE-2025-20333/20362, CVE-2026-24858, CVE-2026-50751, CVE-2026-15409 and CVE-2026-104935 to KEV on their disclosure day. CitrixBleed 2 got a one-day federal deadline ([BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-tags-citrix-bleed-2-as-exploited-gives-agencies-a-day-to-patch/)).
+- **Same-day KEV.** CISA added CVE-2023-46805/CVE-2024-21887, CVE-2024-3400, CVE-2025-0282, CVE-2025-7775, CVE-2025-20333/20362, CVE-2026-24858, CVE-2026-50751, CVE-2026-15409, CVE-2026-104935 and CVE-2026-131524 to KEV on their disclosure day. CitrixBleed 2 got a one-day federal deadline ([BleepingComputer](https://www.bleepingcomputer.com/news/security/cisa-tags-citrix-bleed-2-as-exploited-gives-agencies-a-day-to-patch/)).
 - **Patch-diffing.** For CVE-2025-22457, a silent fix on 2025-02-11 was weaponised by mid-March ([Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-exploiting-critical-ivanti-vulnerability)).
 - **Long tail.** Bad Packets still counted 3,623 unpatched Pulse servers on 2020-01-10, nine months after the patch (secondary, [Radiflow](https://www.radiflow.com/blog/1913/)).
 
@@ -213,6 +215,8 @@ Research notes for the "VPN is the door" explainer. Compiled 2026-10-25. Every r
 - 2026-10-03: Ivanti CVE-2026-104935 chain exploited on a fully patched appliance
 - 2026-10-13: Ivanti discloses CVE-2026-104935
 - 2026-10-19: Unit 42 names Qilin and Inc exploiting CVE-2026-0257 (secondary)
+- 2026-11: Cisco learns that CVE-2026-131524 is being exploited
+- 2026-12-16: Cisco discloses CVE-2026-131524; added to KEV the same day
 
 ## UNVERIFIED / open items
 
@@ -238,6 +242,7 @@ Research notes for the "VPN is the door" explainer. Compiled 2026-10-25. Every r
   - CVE-2026-19868 (SonicOS SSLVPN): bypasses SAML and SAML-enforced MFA for a user with valid credentials for another login method; CVSS 7.1 (SonicWall), PR:L; SonicWall says only "potential exploitation" ([SNWLID-2026-0014](https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014), published 2026-11-06). Not pre-auth and not chained behind a pre-auth bug, so outside the schedule.
   - CVE-2026-76418 (Cisco ASA/FTD): unauthenticated device reload only; Cisco saw exploitation in October 2026 ([cisco-sa-asaftd-tunnel-dos-s6mgkb75](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-tunnel-dos-s6mgkb75)). Denial of service gives no access.
   - CVE-2026-0342 (PAN-OS SAML): Palo Alto reports denial of service or requests to internal services and "exploit attempts" (disclosed 2026-12-09); no access through the VPN reported.
+- KEV drift check against catalog 2026.12.23 (2026-12-24). No drift in the listed rows. One new remote-access entry, CVE-2026-131524, added as a row (see the Cisco notes).
 
 ## Sources
 

@@ -12,6 +12,15 @@ export interface Revision {
 
 export const REVISIONS: Revision[] = [
   {
+    rev: 10,
+    date: "2026-12-24",
+    change: {
+      en: "Door schedule checked against KEV catalog 2026.12.23. CVE-2026-131524, a pre-login flaw in the VPN web server of Cisco ASA and FTD that gives code execution as root, is added; the schedule now has 32 rows. No listed row changed.",
+      ja: "建具表を KEV カタログ 2026.12.23 版と照合。ログイン前に届き root 権限でのコード実行に至る、Cisco ASA・FTD の VPN Web サーバの欠陥 CVE-2026-131524 を加え、32件とした。掲載済みの行に変更はない。",
+    },
+    pages: ["/the-doors/", "/engineering/pre-auth-surface/", "/sources/"],
+  },
+  {
     rev: 9,
     date: "2026-12-14",
     change: {
