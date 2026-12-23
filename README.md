@@ -19,7 +19,7 @@ The chapters follow the order of an incident:
 | 0 | Summary | The statistic drawn on the building, one square per case. |
 | 1 | Where they came in | What the National Police Agency counted, each opening in turn, 2021–2025. |
 | 2 | After the door opens | A scroll-driven plan of the route from the door to encryption, the timing, and one hospital's report mapped onto it. |
-| 3 | The doors | The products, the door detail drawing, and a filterable schedule of 31 KEV-listed vulnerabilities. |
+| 3 | The doors | The products, the door detail drawing, and a filterable schedule of 32 KEV-listed vulnerabilities. |
 | 4 | Cases | Incidents where the organization itself said how the attacker got in, each as a short report with a sequence-of-events table. |
 | 5 | For engineers | What is reachable before login, why a patch does not close the door, what evidence survives a reboot. |
 | 6 | What to do | Actions by owner, and a sandbox where each control cuts the route only at the point where it works. |
@@ -27,7 +27,7 @@ The chapters follow the order of an incident:
 ## What every number rests on
 
 - NPA statistics are taken from the National Police Agency's own statistical workbooks (`*_jousei_data.xlsx`), cited by sheet name. Percentages are computed in one place (`src/data/stats.ts`) and unit-tested against NPA's published roundings.
-- Vulnerabilities were checked field by field against the CISA Known Exploited Vulnerabilities catalog (version 2026.12.10). KEV's "Unknown" ransomware flag is shown as unknown, never as "no".
+- Vulnerabilities were checked field by field against the CISA Known Exploited Vulnerabilities catalog (version 2026.12.23). KEV's "Unknown" ransomware flag is shown as unknown, never as "no".
 - Incidents come only from the organization's own statements or official investigation reports. Where an organization said "network device" without naming a VPN, the site says "network device".
 - Minato Precision is fictional and labelled as a composite wherever it appears. It is never mixed into a real case.
 - Anything the research could not confirm from a primary source is left out. The working notes, including what was excluded and why, are in [`research/`](research/).

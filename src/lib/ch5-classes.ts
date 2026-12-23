@@ -73,6 +73,7 @@ export const CLASS_OF: Record<string, BugClass> = {
   "CVE-2026-50751": "auth",
   "CVE-2026-15409": "inject",
   "CVE-2026-104935": "auth",
+  "CVE-2026-131524": "memory",
 };
 
 export function classOf(cve: string): BugClass {

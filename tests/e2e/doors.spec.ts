@@ -7,7 +7,7 @@ test.describe("door schedule", () => {
   test("lists every row and selects CitrixBleed from its hash", async ({ page }) => {
     await page.goto("the-doors/#cve-2023-4966");
     const ex = page.locator("[data-explorer]");
-    await expect(ex.locator("tr.ex-row")).toHaveCount(31);
+    await expect(ex.locator("tr.ex-row")).toHaveCount(32);
     const row = ex.locator("#cve-2023-4966");
     await expect(row).toHaveAttribute("data-selected", "");
     await expect(row.locator(".ex-pick")).toHaveAttribute("aria-pressed", "true");
@@ -48,10 +48,10 @@ test.describe("door schedule", () => {
     const visible = ex.locator("tr.ex-row:visible");
     await ex.locator('button[data-product="citrix"]').click();
     await expect(visible).toHaveCount(7);
-    await expect(ex.locator("[data-count]")).toHaveText("Showing 7 of 31");
+    await expect(ex.locator("[data-count]")).toHaveText("Showing 7 of 32");
     await ex.locator('button[data-product="all"]').click();
     await ex.locator('[data-filter="preauth"]').check();
-    await expect(visible).toHaveCount(29);
+    await expect(visible).toHaveCount(30);
     await ex.locator('[data-filter="patch"]').check();
     const n = await visible.count();
     expect(n).toBeGreaterThan(0);
@@ -69,7 +69,7 @@ test.describe("door schedule", () => {
     await expect(page.locator("#cve-2024-21887")).toBeVisible();
     await expect(page.locator("#cve-2024-21887")).toHaveAttribute("data-selected", "");
     await expect(ex.locator('[data-filter="preauth"]')).not.toBeChecked();
-    await expect(ex.locator("[data-count]")).toHaveText("Showing 31 of 31");
+    await expect(ex.locator("[data-count]")).toHaveText("Showing 32 of 32");
   });
 
   test("Japanese page shows KEV Unknown as 不明, never as no", async ({ page }) => {

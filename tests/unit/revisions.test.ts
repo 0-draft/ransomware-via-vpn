@@ -37,7 +37,7 @@ describe("revisionsFor", () => {
     const { existsSync } = await import("node:fs");
     for (const r of REVISIONS)
       for (const p of r.pages ?? []) {
-        const mdx = existsSync(`src/content/chapters/en${p === "/" ? "/index" : p.replace(/\/$/, "")}.mdx`);
+        const mdx = existsSync(`src/content/chapters/en/${p.slice(1, -1).replaceAll("/", "-")}.mdx`);
         const known = p === "/" || p === "/sources/" || p === "/glossary/" || p.startsWith("/cases/") || mdx;
         expect(known, p).toBe(true);
       }

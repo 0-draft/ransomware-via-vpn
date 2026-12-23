@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.10",
+  "catalogVersion": "2026.12.23",
   "excluded": [
     {
       "cve": "CVE-2026-8452",
@@ -1483,6 +1483,52 @@
         "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-webvpn-z5xP8EUB",
         "https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices",
         "https://www.ncsc.gov.uk/news/persistent-malicious-targeting-cisco-devices"
+      ]
+    },
+    {
+      "cve": "CVE-2026-131524",
+      "product": "cisco",
+      "productDetail": "Secure Firewall ASA / FTD VPN web server",
+      "nickname": null,
+      "cvss": [
+        {
+          "score": 10.0,
+          "by": "Cisco"
+        }
+      ],
+      "class": {
+        "en": "Heap buffer overflow",
+        "ja": "ヒープバッファオーバーフロー"
+      },
+      "preauth": true,
+      "chainedBehind": null,
+      "gets": {
+        "en": "Code execution as root without logging in",
+        "ja": "ログインせずに root 権限でコードを実行できる"
+      },
+      "part": ["intercom", "frame"],
+      "disclosed": "2026-12-16",
+      "exploited": {
+        "date": "2026-11",
+        "zeroDay": false,
+        "before": true,
+        "note": {
+          "en": "Cisco learned of the attacks in November 2026; the fix was already in the releases of its September 2026 hardening advisory, which did not name this flaw",
+          "ja": "Cisco は2026年11月に悪用を把握した。修正は同年9月のセキュリティ強化のアドバイザリが示す版にすでに入っていたが、そのアドバイザリはこの欠陥に触れていなかった"
+        }
+      },
+      "kevAdded": "2026-12-16",
+      "ransomware": "Unknown",
+      "patch": {
+        "enough": true,
+        "reason": null,
+        "source": null
+      },
+      "sources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN"
       ]
     },
     {
