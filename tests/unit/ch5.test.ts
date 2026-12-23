@@ -63,15 +63,15 @@ describe("ch5 KEV bug classes", () => {
 
   it("counts match the dataset", () => {
     expect(TOTAL).toBe(VULNS.length);
-    expect(TOTAL).toBe(31);
-    expect(PREAUTH).toBe(29);
+    expect(TOTAL).toBe(32);
+    expect(PREAUTH).toBe(30);
     expect(byClass().reduce((n, g) => n + g.cves.length, 0)).toBe(TOTAL);
   });
 
-  it("puts memory corruption first with 12 entries", () => {
+  it("puts memory corruption first with 13 entries", () => {
     const g = byClass();
     expect(g[0]?.cls).toBe("memory");
-    expect(g[0]?.cves).toHaveLength(12);
+    expect(g[0]?.cves).toHaveLength(13);
   });
 });
 
