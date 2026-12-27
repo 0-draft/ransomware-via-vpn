@@ -41,10 +41,10 @@
     "@vitest/coverage-v8": "^5.1.2",
     "chrome-launcher": "1.2.3",
     "fontverter": "2.1.0",
-    "lighthouse": "13.8.0",
-    "markdownlint-cli2": "^0.24.2",
+    "lighthouse": "13.9.1",
+    "markdownlint-cli2": "^0.25.0",
     "pagefind": "1.6.0",
-    "satori": "0.65.0",
+    "satori": "0.67.1",
     "subset-font": "2.10.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
