@@ -14,6 +14,8 @@ overrides:
   "css-what@<8.1.0": 8.1.0
   # astro > svgo > css-select: domutils advisories (2 high, 4 moderate) fixed in 4.1.0
   "domutils@<4.1.0": 4.1.0
+  # lighthouse > puppeteer-core (dev only) pins ws: three memory and crash advisories, fixed in 8.23.4
+  "ws@>=8.0.0 <8.23.4": ">=8.23.4 <9"
   # subset-font (font subsetting, build only) allows harfbuzzjs ^1.6.1; hold to a release older than two weeks
   "subset-font>harfbuzzjs": 1.6.3
   # rolldown's wasm binding accepts @emnapi 2.0.0-beta, which breaks astro check (astro2tsx):
